@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="main">
+        <h1 onclick="SingleClick()" ondblclick="DoubleClk()" onmouseenter="Hover()" id="head-1">Single</h1>
+        <!-- <h2 ondblclick="DoubleClk()" id="head-2">Double</h2> -->
+        <h1 onmouseenter="Hover()" onmouseleave="Hover1()" id="head-3">Hover</h1>
+        <!-- <h4 onmouseleave="Hover1()" id="head-4">Hover</h4> -->
+        <!-- <button onclick="SingleClick()">Single</button> -->
+        <!-- <button ondblclick="DoubleClk()">Double</button> -->
+        <!-- <button onmouseenter="Hover()">Hover</button> -->
+        <!-- <button onmouseleave="Hover1()">Hover Removed</button> -->
+    </div>
+    <video src="https://www.pexels.com/download/video/37999130/" autoplay muted onmouseenter="playVideo()" id="videoele" onmouseleave="pausevideo()"></video>
+    <script>
+        let headele = document.querySelector("#head-1")
+        let headele1 = document.querySelector("#head-3")
+        function SingleClick(){
+            // document.querySelector(".main>h1").textContent = "Single Click"
+            let headEle = document.getElementById("head-1")
+            headEle.textContent = "Single Click"
+        }
+        function DoubleClk(){
+            // document.querySelector(".main>h2").textContent = "Double Click"
+            headele.textContent = "Double Click"
+        }
+        function Hover(){
+            // document.querySelector(".main>h3").textContent = "Hover Kept"
+            headele1.textContent = "Text Hover"
+        }
+        function Hover1(){
+            // document.querySelector(".main>h4").textContent = "Hover Removed"
+            headele1.textContent = "Text Hover Removed"
+        }
+        let video =  document.querySelector("#videoele")
+        function playVideo(){
+           video.play()
+        }
+        function pausevideo(){
+            video.pause()
+        }
+    </script>
+    <hr>
+
+
+
+    <!-- keyboard events -->
+
+    <input type="text" name="" id="inpEle" onkeydown="getData()">
+    <hr>
+    <input type="text" name="" id="inpEle2" onkeydown="getConverted()">
+    <br><br><br><br>
+    <script>
+        function getData(){
+            let userInp = document.querySelector("#inpEle")
+            console.log(userInp.value)
+        }
+
+        function getConverted(){
+            let userInp2 = document.querySelector("#inpEle2")
+
+            let convert = userInp2.value.toUpperCase() //converting lowercase charachters to uppercase characters
+
+            //changing the value to upper case and passing again to the input element
+            userInp2.value = convert
+        }
+    </script>
+
+
+
+
+    <h1 id="head-2">Darshan</h1>
+    <br><br><br><br><br><br>
+    <script>
+        let headEle2 = document.querySelector("#head-2")
+        headEle2.addEventListener("click",()=>{
+            headEle2.textContent = "DARSHAN"
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+    *{
+        margin: 0;
+        font-family: "go3v2";
+    }
+    body{
+        background-color: darkred;
+        
+    }
+    main{
+        max-width: 100%;
+        height: fit-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+          
+    }
+    nav{
+        height: 75vh;
+        width: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: column;
+        position: fixed;
+        right: 4%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        gap: 30px;
+        z-index: 100;
+    }
+    nav>a{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 1.9rem;
+        color: black;
+    }
+    nav a>i{
+        font-size: 3rem;
+    }
+    nav a>i:hover{
+        color: red;
+    }
+    nav a span{
+        opacity: 0;
+        position: relative;
+        left: 50px;
+        
+    }
+    nav i:hover{
+        transform: all 0.3s ease-out;
+        transform: scale(1.2);
+    }
+    nav a:hover span{
+        animation: drag 0.8s ease-out forwards;
+    }
+    @keyframes drag{
+        0%{
+            opacity: 1;
+            right: 50px;
+        }
+        100%{
+            opacity: 1;
+            left: 0px;
+        }
+    }
+    h1{
+        font-size: 4rem;
+        color: red;
+        text-shadow: 5px 5px 5px black;
+        background-color: whitesmoke;
+    }
+    .wrap>img{
+        margin-top: -12%;
+        height: 900px;
+        width: fit-content;
+    }
+    input{
+        height: 40px;
+        width: 500px;
+        margin-top: 5%;
+        margin-left: 5%;
+        font-size: 1rem;
+    }
+    .wrap{
+        height: 400px;
+        width: 600px;
+        align-items: center;
+        color: whitesmoke;
+    }
+    
+</style>
+<body>
+    <h1>DARSHAN</h1>
+    <div class="wrap">
+        <img src="transperent logo.png" alt="">
+        <strong>Nissan Skyline R34 GT-R</strong>
+        <p>The Nissan Skyline GT-R R34 is a high-performance sports car produced from 1999 to 2002, celebrated for its advanced technology, handling, and the powerful \(RB26DETT\) twin-turbo 2.6-liter engine. Key features include its potent inline-six engine, advanced ATTESA E-TS all-wheel-drive system, and a multi-link suspension that provide exceptional stability and performance, making it a legend in the JDM (Japanese Domestic Market) car scene. </p>
+        <h2>$150,000</h2>
+        </div>
+
+   <main>
+     <nav>
+        <input type="text" placeholder="Search for Cars, Accesories and More..">
+        <a href="">
+            <i class="bi bi-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="">
+            <i class="bi bi-kanban"></i>
+            <span>Project</span>
+        </a>
+        <a href="">
+            <i class="bi bi-file-earmark-person"></i>
+            <span>About</span>
+        </a>
+        <a href="">
+            <i class="bi bi-building-gear"></i>
+            <span>Service</span>
+        </a>
+    </nav>
+   </main>
+</body>
+</html>

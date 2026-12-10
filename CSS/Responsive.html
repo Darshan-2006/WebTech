@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+    }
+    body{
+        background-color: red;
+    }
+    .wrapper{
+        height: 100vh;
+        width: 100%;
+        display:flex ;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: aliceblue;
+    }
+    .wrapper-content{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        /* gap: 20px; */
+    }
+    img{
+        width: 45%;
+    }
+    p{
+        width: 45%;
+        text-align: justify;
+    }
+    picture{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    @media screen and (max-width:768px){
+        .wrapper{
+            /* width: 100%; */
+            height: fit-content;
+        }
+        .wrapper-content{
+            width: 90%;
+            flex-direction: column;
+        }
+        img,p{
+            width: 100%;
+        }
+    }
+</style>
+<body>
+    <div class="wrapper">
+        <h1>heading</h1>
+        <div class="wrapper-content">
+            <picture> 
+        <!--Mobile View-->
+        <source width="50%" media="(max-width:427px)" srcset="https://4kwallpapers.com/images/walls/thumbs_3t/8914.jpg" sizes="">
+        <!--Tablet View-->
+        <source width="50%" media="(max-width:768px )" srcset="https://4kwallpapers.com/images/walls/thumbs_3t/8890.jpg" sizes="">
+        <!--laptop View-->
+        <source width="50%" media="(max-width:1024px )" srcset="https://4kwallpapers.com/images/walls/thumbs_3t/8894.jpg" sizes="">
+        <!--Default View-->
+        <img src="https://4kwallpapers.com/images/walls/thumbs_3t/8896.jpg" alt="" width="50%">
+     </picture>
+            <img src="transperent logo.png" alt="">
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Soluta dignissimos aliquid ab praesentium alias pariatur eos inventore? Tempora maxime quaerat magnam! In nam laudantium dolorem delectus dolore adipisci doloremque sequi error ex provident accusamus ipsum natus iure, ut aliquam ducimus repellendus iusto eius accusantium, voluptatem mollitia fuga quod. Nemo culpa, quia hic quaerat, minus libero esse dicta, quisquam sapiente qui amet quidem. Temporibus dolore, mollitia ad, cupiditate quae facere modi, illum distinctio natus aspernatur voluptatibus vitae voluptas eligendi aperiam. Cupiditate iste reprehenderit quasi dolor enim accusantium eos reiciendis aut? Aliquid delectus repellendus velit porro, ullam dolore? Nobis dignissimos, voluptas doloribus consectetur placeat neque accusamus soluta magni repudiandae voluptates mollitia unde beatae aperiam vitae at quo sed repellendus sint doloremque nisi reiciendis, id officiis fuga pariatur? Quae molestiae exercitationem cumque voluptatum recusandae nulla dolor amet, quam in repellendus voluptas corporis officia harum fuga voluptatem perspiciatis odio possimus reiciendis saepe esse nam assumenda? Fugiat aliquid repudiandae animi inventore sequi molestias nisi. Ipsa dolor libero delectus, deserunt alias, culpa excepturi labore quaerat quasi voluptas eum quo vitae cupiditate beatae temporibus fugiat. Consectetur quis odit ipsum repellendus eius libero? Dignissimos, nobis. Quisquam repellendus, voluptatem ab dicta facere quasi molestiae distinctio modi unde cumque. Aut?</p>
+        </div>
+    </div>
+</body>
+</html>

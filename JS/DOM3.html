@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+    body{
+        background-color: black;
+    }
+    #main{
+        width: 500px;
+        height: 550px;
+        border-radius: 5%;
+    }
+    button{
+        width: 20%;
+        height: 50px;
+    }
+</style>
+<body>
+    <div id="main"></div>
+    <button onclick="addContent()">ADD Content</button>
+    <script>
+        function addContent(){
+           let divEle = document.getElementById("main")
+           divEle.innerHTML =`
+           <h1> DARSHAN | darshan | Darshan</h1>
+           <p> This is a paragraph</p>
+           `
+            divEle.style.fontSize = "2rem"
+            divEle.style.color = "red"
+        
+        }
+    </script>
+</body>
+</html>

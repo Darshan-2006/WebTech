@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* *{
+        margin: 0;
+    } */
+    section{
+        height: 100vh;
+        width: 100%;
+        background-color:rgb(188, 224, 255);
+        display: flex;
+        /* padding: 20px; */
+        align-items: center;
+        justify-content: space-evenly;
+    }
+    section>.left{
+        background-color: azure;
+        height: 98%;
+        width: 38%;
+        display: flex;
+        flex-direction: column;
+        
+    }
+    section>.right{
+        background-color: azure;
+        height: 98%;
+        width: 58%;
+    }
+    .left>.a>.inner{
+        height: 40vh;
+        width: 220px;
+        border: 0.5px black solid;
+        border-radius: 15px;
+        
+    }
+    .left>.a{
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .a>.inner:nth-child(1){
+        background-color: aliceblue;
+        order: 3;
+        /* flex-grow: 1; */
+    }
+    .a>.inner:nth-child(2){
+        background-color:aliceblue;
+        order: 4;
+    }
+    .a>.inner:nth-child(3){
+        background-color:aliceblue;
+        order: 1;
+    }
+    .a>.inner:nth-child(4){
+        background-color:aliceblue;
+        order: 2;
+        /* flex-shrink: 2; */
+    }
+    .a>.img{
+        width: 90%;
+    }
+</style>
+<body>
+    <section>
+        <div class="left">
+            <h1>Welcome To My Garage</h1>
+            <div class="a">
+            <div class="inner">
+                <div class="img1">
+                    <img src="transperent logo.png" alt="">
+            <strong>Nissan Skyline R34 GT-R</strong>
+            <h2>$150,000</h2>
+                </div>
+            </div>
+            <div class="inner"></div>
+            <div class="inner"></div>
+            <div class="inner"></div>
+            </div>
+        </div>
+        <div class="right"></div>
+        
+    </section>
+</body>
+</html>

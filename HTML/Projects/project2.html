@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Details</title>
+</head>
+<body style="background-color: lightyellow;">
+
+<h2>Student-Details</h2>
+
+<form action="Project1/project1.html">
+
+  <!-- Personal -->
+  <fieldset>
+    <legend>Personal</legend>
+    First Name: <input type="text" placeholder="First Name" required><br><br>
+    Last Name: <input type="text" placeholder="Last Name" required><br><br>
+    Father’s Name: <input type="text" placeholder="Father's Name" required><br><br>
+    Mother’s Name: <input type="text" placeholder="Mother's Name" required><br><br>
+    DOB: <input type="date"><br><br>
+    Gender:
+    <input type="radio" name="gender" required> Male
+    <input type="radio" name="gender" required> Female
+    <input type="radio" name="gender" required> Others<br><br>
+    Blood Group:
+    <select>
+      <option>Choose</option>
+      <option>A+</option><option>A-</option>
+      <option>B+</option><option>B-</option>
+      <option>O+</option><option>O-</option>
+      <option>AB+</option><option>AB-</option>
+    </select>
+  </fieldset>
+  <br>
+
+  <!-- Contact -->
+  <fieldset>
+    <legend>Contact</legend>
+    Mobile No: <input type="text" maxlength="10" placeholder="10 Digits"><br><br>
+    Mail id: <input type="email" placeholder="Darshan@gmail.com"><br><br>
+    Address:<br>
+    <input type="text" placeholder="House no, Street Name"><br>
+    <input type="text" placeholder="Line 2"><br><br>
+    Country:
+    <select>
+      <option>Choose</option>
+      <option>India</option><option>Japan</option><option>German</option>
+    </select><br><br>
+    State:
+    <select><option>Choose</option></select><br><br>
+    Pin Code: <input type="text">
+  </fieldset>
+  <br>
+
+  <!-- Education -->
+  <fieldset>
+    <legend>Education</legend>
+    Highest Degree:
+    <select>
+      <option>Choose</option><option>BCA</option><option>B.Tech</option><option>MCA</option>
+    </select><br><br>
+    Stream:
+    <input type="radio" name="stream"> Mech
+    <input type="radio" name="stream"> Civil
+    <input type="radio" name="stream"> CS
+    <input type="radio" name="stream"> EC
+    <input type="radio" name="stream"> IT
+    <input type="radio" name="stream"> EEE<br><br>
+    If Other: <input type="text"><br><br>
+    YOP:
+    <select>
+      <option>Choose</option><option>2023</option><option>2024</option><option>2025</option>
+    </select><br><br>
+    University: <input type="text"><br><br>
+    Percentage: <input type="text">
+  </fieldset>
+  <br>
+
+  <!-- Placement -->
+  <fieldset>
+    <legend>Placement</legend>
+    Skills:<br>
+    <input type="checkbox"> HTML
+    <input type="checkbox"> CSS
+    <input type="checkbox"> JS
+    <input type="checkbox"> ReactJS
+    <input type="checkbox"> ReactNative
+    <input type="checkbox"> TensorFlowJS
+    <input type="checkbox"> NodeJS
+    <input type="checkbox"> ElectronJS
+    <input type="checkbox"> Redeem<br><br>
+    Domain:
+    <input type="radio" name="domain"> Devops
+    <input type="radio" name="domain"> Testing
+    <input type="radio" name="domain"> Dev
+    <input type="radio" name="domain"> Support<br><br>
+    Place of Preference:
+    <input type="radio" name="place"> Bangalore
+    <input type="radio" name="place"> Chennai
+    <input type="radio" name="place"> Hyderabad
+    <input type="radio" name="place"> Pune
+    <input type="radio" name="place"> Delhi
+    <input type="radio" name="place"> Pan India<br><br>
+    Expecting Salary:
+    <input type="radio" name="salary"> Less than 3 LPA
+    <input type="radio" name="salary"> 3-6 LPA
+    <input type="radio" name="salary"> 6-10 LPA
+    <input type="radio" name="salary"> More than 10 LPA
+    <input type="radio" name="salary"> No Expectation
+  </fieldset>
+  <br>
+
+  <!-- Account -->
+  <fieldset>
+    <legend>Create Account</legend>
+    UserName: <input type="text" placeholder="UserName"><br><br>
+    Password: <input type="password" placeholder="Password"><br><br>
+    Re-Enter: <input type="password" placeholder="Re-Enter Password"><br><br>
+    <input type="checkbox"required> Agree Terms & Condition
+  </fieldset>
+  <br>
+
+  <input type="submit" value="Submit">
+  <input type="reset" value="Reset">
+
+</form>
+
+</body>
+</html>

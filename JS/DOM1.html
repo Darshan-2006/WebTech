@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- getElementById() => text content, value, src, innerHTML -->
+    <h1 id="head-1"> DARSHAN | darshan | Darshan</h1>
+    <button onclick="showContent()">Show</button>
+    <button onclick="changeContent()">Change</button>
+    <button onclick="previousContent()">Previous</button>
+    <script>
+        let headEle = document.getElementById("head-1")
+        function showContent(){
+
+            // fetching the element by the method getElementById()
+
+            // let headEle = document.getElementById("head-1")
+            console.log(headEle)
+
+            //fetching the content of the h1 element
+            let headContent = headEle.textContent
+            console.log("Content of h1 is ",headContent)
+ 
+        }
+        function changeContent(){
+                //manipulate the content
+                headEle.textContent = "NEW CONTENT | CHANGED CONTENT"
+            }
+
+        function previousContent(){
+            // headEle.textContent = "DARSHAN | darshan | Darshan"
+        }    
+
+    </script>
+
+    <hr>
+
+    <!-- Value -->
+     <input type="text" name="" id="inp-Ele" placeholder="USERNAME">
+     <button onclick="getData()">Get Data</button>
+     <h1 id="head-2"></h1>
+     
+     <script>
+        function getData(){
+            //fetching the element 
+            let userName = document.getElementById("inp-Ele").value
+            let headEle = document.getElementById("head-2")
+
+            //taking the value from the input and pushing asa textContent to the head element
+            headEle.textContent = userName
+            console.log(userName)
+            //geting the data from the input element in the form of value and making it upper-case by built-in method of string
+            // console.log(userName.value.toUpperCase())
+            
+        }
+     </script>
+</body>
+</html>

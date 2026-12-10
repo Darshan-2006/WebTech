@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="show()">Place Order</button>
+    <script>
+        function getfood() {
+            return new Promise((resolve, reject) => {
+                resolve("Data Recieved");
+            });
+        }
+
+        async function show(){
+            try {
+                let data = await getfood();
+                console.log(data);
+            } catch (failure) {
+                console.error("Try again", failure);
+            }
+        }
+        
+    </script>
+</body>
+</html>

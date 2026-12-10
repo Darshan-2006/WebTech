@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production-Ready Pro Stopwatch</title>
+    <!-- Premium Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: #151b2b;
+            --surface-hover: #1e2638;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #64748b;
+            
+            --accent-green: #10b981;
+            --accent-green-alpha: rgba(16, 185, 129, 0.15);
+            
+            --accent-red: #ef4444;
+            --accent-red-alpha: rgba(239, 68, 68, 0.15);
+            
+            --accent-blue: #3b82f6;
+            
+            --ring-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface-color);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* --- Dial & Timer Section --- */
+        .timer-display {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .dial-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+        }
+
+        .dial-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.2));
+        }
+
+        .dial-bg {
+            fill: none;
+            stroke: var(--ring-bg);
+            stroke-width: 4;
+        }
+
+        .dial-progress {
+            fill: none;
+            stroke: var(--accent-blue);
+            stroke-width: 6;
+            stroke-linecap: round;
+            /* Dash array set via JS */
+            transition: stroke-dashoffset 0.05s linear;
+        }
+
+        .time-readout {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .time-main {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -2px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .time-ms {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-left: 4px;
+            font-weight: 500;
+        }
+
+        /* --- Controls --- */
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 500;
+            padding: 1rem;
+            border-radius: 100px; /* Pill shape */
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            outline: none;
+        }
+
+        .btn:focus-visible {
+            box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-secondary);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .btn-start-stop {
+            background: var(--accent-green-alpha);
+            color: var(--accent-green);
+        }
+        
+        .btn-start-stop:hover {
+            background: rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-start-stop.running {
+            background: var(--accent-red-alpha);
+            color: var(--accent-red);
+        }
+
+        .btn-start-stop.running:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-lap-reset {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .btn-lap-reset:hover:not(:disabled) {
+            background: #273145;
+        }
+
+        .btn-lap-reset:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* --- Laps List --- */
+        .laps-section {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 1.5rem;
+        }
+
+        .laps-header {
+            display: grid;
+            grid-template-columns: 2fr 3fr 3fr;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .laps-header span:nth-child(2),
+        .laps-header span:nth-child(3) {
+            text-align: right;
+        }
+
+        .laps-list {
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        /* Custom Scrollbar for Laps */
+        .laps-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .laps-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .laps-list::-webkit-scrollbar-thumb {
+            background-color: var(--surface-hover);
+            border-radius: 10px;
+        }
+
+        .lap-item {
+            display: grid;
+            grid-template-columns: 2fr 3fr 3fr;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            background: rgba(0, 0, 0, 0.15);
+            animation: fadeInDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .lap-item span:nth-child(2),
+        .lap-item span:nth-child(3) {
+            text-align: right;
+        }
+
+        .lap-index {
+            color: var(--text-secondary);
+        }
+
+        .lap-delta {
+            color: var(--text-primary);
+        }
+
+        .lap-total {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* Fastest and Slowest Lap Colors */
+        .lap-item.fastest { color: var(--accent-green); }
+        .lap-item.fastest .lap-index, 
+        .lap-item.fastest .lap-delta, 
+        .lap-item.fastest .lap-total { color: var(--accent-green); }
+
+        .lap-item.slowest { color: var(--accent-red); }
+        .lap-item.slowest .lap-index, 
+        .lap-item.slowest .lap-delta, 
+        .lap-item.slowest .lap-total { color: var(--accent-red); }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            .app-container {
+                width: 100%;
+                min-height: 100vh;
+                border-radius: 0;
+                border: none;
+                padding: 2rem 1.5rem;
+                display: flex;
+                flex-direction: column;
+            }
+            .laps-list {
+                max-height: none;
+                flex-grow: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="app-container">
+        <!-- Circular Timer -->
+        <section class="timer-display" aria-label="Timer Display">
+            <div class="dial-container">
+                <svg class="dial-svg" viewBox="0 0 260 260">
+                    <circle class="dial-bg" cx="130" cy="130" r="126"></circle>
+                    <circle class="dial-progress" cx="130" cy="130" r="126"></circle>
+                </svg>
+                <div class="time-readout">
+                    <div class="time-main">
+                        <span id="mm_ss">00:00</span>
+                        <span class="time-ms" id="ms">.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls" aria-label="Timer Controls">
+            <button id="lapResetBtn" class="btn btn-lap-reset" disabled aria-label="Lap or Reset">
+                Lap
+            </button>
+            <button id="startStopBtn" class="btn btn-start-stop" aria-label="Start Timer">
+                Start
+            </button>
+        </section>
+
+        <!-- Laps Log -->
+        <section class="laps-section" aria-label="Lap History">
+            <div class="laps-header">
+                <span>Lap</span>
+                <span>Lap Time</span>
+                <span>Total Time</span>
+            </div>
+            <ul id="lapsList" class="laps-list" aria-live="polite">
+                <!-- Lap items injected via JS -->
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        /**
+         * Production-ready Stopwatch Class
+         * Features:
+         * - Uses performance.now() for high-precision timing (avoids Date drift)
+         * - Uses requestAnimationFrame for perfectly smooth 60fps/120fps UI rendering
+         * - Robust state management
+         * - Tracks Lap Deltas exactly like iOS Stopwatch
+         */
+        class ProStopwatch {
+            constructor() {
+                // State
+                this.isRunning = false;
+                this.startTime = 0;
+                this.elapsedTime = 0;
+                this.laps = [];
+                this.lastLapTotal = 0;
+                this.rafId = null;
+
+                // DOM Elements
+                this.elements = {
+                    timeString: document.getElementById('mm_ss'),
+                    msString: document.getElementById('ms'),
+                    startStopBtn: document.getElementById('startStopBtn'),
+                    lapResetBtn: document.getElementById('lapResetBtn'),
+                    lapsList: document.getElementById('lapsList'),
+                    progressRing: document.querySelector('.dial-progress')
+                };
+
+                // SVG calculations based on r="126"
+                this.radius = 126;
+                this.circumference = 2 * Math.PI * this.radius;
+                
+                // Initialize SVG stroke properties
+                this.elements.progressRing.style.strokeDasharray = `${this.circumference} ${this.circumference}`;
+                this.elements.progressRing.style.strokeDashoffset = this.circumference;
+
+                this.bindEvents();
+            }
+
+            bindEvents() {
+                this.elements.startStopBtn.addEventListener('click', () => this.handleStartStop());
+                this.elements.lapResetBtn.addEventListener('click', () => this.handleLapReset());
+            }
+
+            handleStartStop() {
+                if (this.isRunning) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+            }
+
+            start() {
+                this.isRunning = true;
+                // Offset start time by whatever time has already elapsed (for pausing/resuming)
+                this.startTime = performance.now() - this.elapsedTime;
+                
+                // Update UI buttons
+                this.elements.startStopBtn.textContent = 'Stop';
+                this.elements.startStopBtn.classList.add('running');
+                
+                this.elements.lapResetBtn.textContent = 'Lap';
+                this.elements.lapResetBtn.disabled = false;
+                
+                // Kick off render loop
+                this.update();
+            }
+
+            stop() {
+                this.isRunning = false;
+                cancelAnimationFrame(this.rafId);
+                
+                // Update UI buttons
+                this.elements.startStopBtn.textContent = 'Start';
+                this.elements.startStopBtn.classList.remove('running');
+                
+                this.elements.lapResetBtn.textContent = 'Reset';
+            }
+
+            handleLapReset() {
+                if (this.isRunning) {
+                    this.recordLap();
+                } else {
+                    this.reset();
+                }
+            }
+
+            reset() {
+                this.elapsedTime = 0;
+                this.laps = [];
+                this.lastLapTotal = 0;
+                
+                // Reset UI
+                this.renderTime(0);
+                this.updateRing(0);
+                this.elements.lapsList.innerHTML = '';
+                
+                // Reset Buttons
+                this.elements.lapResetBtn.textContent = 'Lap';
+                this.elements.lapResetBtn.disabled = true;
+            }
+
+            recordLap() {
+                const currentTotal = this.elapsedTime;
+                const lapDuration = currentTotal - this.lastLapTotal;
+                this.lastLapTotal = currentTotal;
+
+                this.laps.unshift({
+                    total: currentTotal,
+                    duration: lapDuration
+                });
+
+                this.renderLaps();
+            }
+
+            update() {
+                if (!this.isRunning) return;
+
+                this.elapsedTime = performance.now() - this.startTime;
+                
+                this.renderTime(this.elapsedTime);
+                this.updateRing(this.elapsedTime);
+
+                // Queue next frame
+                this.rafId = requestAnimationFrame(() => this.update());
+            }
+
+            formatTime(msTotal) {
+                const totalMs = Math.floor(msTotal);
+                const minutes = Math.floor(totalMs / 60000);
+                const seconds = Math.floor((totalMs % 60000) / 1000);
+                const hundredths = Math.floor((totalMs % 1000) / 10);
+                
+                return {
+                    mm: minutes.toString().padStart(2, '0'),
+                    ss: seconds.toString().padStart(2, '0'),
+                    ms: hundredths.toString().padStart(2, '0')
+                };
+            }
+
+            renderTime(msTotal) {
+                const { mm, ss, ms } = this.formatTime(msTotal);
+                this.elements.timeString.textContent = `${mm}:${ss}`;
+                this.elements.msString.textContent = `.${ms}`;
+            }
+
+            updateRing(msTotal) {
+                // One full rotation every 60 seconds
+                const msInMinute = 60000;
+                const percentage = (msTotal % msInMinute) / msInMinute;
+                const offset = this.circumference - (percentage * this.circumference);
+                this.elements.progressRing.style.strokeDashoffset = offset;
+            }
+
+            renderLaps() {
+                this.elements.lapsList.innerHTML = '';
+                
+                // Calculate fastest/slowest (only visually distinct if >1 lap exists)
+                let fastestIdx = -1;
+                let slowestIdx = -1;
+                
+                if (this.laps.length > 1) {
+                    let min = Infinity, max = 0;
+                    this.laps.forEach((lap, i) => {
+                        if (lap.duration < min) { min = lap.duration; fastestIdx = i; }
+                        if (lap.duration > max) { max = lap.duration; slowestIdx = i; }
+                    });
+                }
+
+                this.laps.forEach((lap, i) => {
+                    const li = document.createElement('li');
+                    li.className = 'lap-item';
+                    
+                    if (i === fastestIdx) li.classList.add('fastest');
+                    if (i === slowestIdx) li.classList.add('slowest');
+
+                    const durationFmt = this.formatTime(lap.duration);
+                    const totalFmt = this.formatTime(lap.total);
+                    const lapNum = this.laps.length - i;
+
+                    li.innerHTML = `
+                        <span class="lap-index">${String(lapNum).padStart(2, '0')}</span>
+                        <span class="lap-delta">${durationFmt.mm}:${durationFmt.ss}.${durationFmt.ms}</span>
+                        <span class="lap-total">${totalFmt.mm}:${totalFmt.ss}.${totalFmt.ms}</span>
+                    `;
+                    this.elements.lapsList.appendChild(li);
+                });
+            }
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new ProStopwatch();
+        });
+    </script>
+</body>
+</html>

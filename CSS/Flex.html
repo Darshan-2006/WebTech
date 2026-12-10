@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+    }
+    body{
+        background-color: aliceblue;
+    }
+    div{
+        box-shadow: 0px 0px 5px 5px black inset ;
+    }
+    .flex-box{
+        height: 80vh;
+        width: 80%;
+        background-color:cadetblue;
+        display: flex;
+        align-items: flex-start;
+        align-items: flex-end;
+        align-items: center;
+
+        justify-content: flex-start;
+        justify-content: flex-end;
+        justify-content: center; 
+        justify-content: space-around;
+        justify-content: space-between;
+        justify-content: space-evenly;
+
+        flex-wrap: wrap;
+        flex-wrap: wrap-reverse;
+
+        gap: 5px;
+    }
+    .flex-item{
+        height: 180px;
+        width: 180px;
+        color: black;
+        font-size: 3rem;
+        display: inline-block;
+    }
+    .flex-box>.flex-item:nth-child(1){
+        background-color: purple;
+        order: 3;
+        flex-grow: 1;
+    }
+    .flex-box>.flex-item:nth-child(2){
+        background-color:deeppink;
+        order: 4;
+    }
+    .flex-box>.flex-item:nth-child(3){
+        background-color:pink;
+        order: 1;
+    }
+    .flex-box>.flex-item:nth-child(4){
+        background-color:lavender;
+        order: 2;
+        flex-shrink: 2;
+    }
+    
+</style>
+<body>
+    <div class="flex-box">
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+        <div class="flex-item">4</div>
+    </div>
+</body>
+</html>

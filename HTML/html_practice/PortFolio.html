@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darshan R - AI Innovator Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+            color: #e0f2fe;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+        }
+        .section {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1620712943542-240d22efdf93?q=80&w=2070') no-repeat center center/cover;
+            opacity: 0.1;
+            z-index: -1;
+            transform: translateY(0);
+        }
+        .section.parallax::before {
+            transform: translateY(calc(var(--scroll-progress) * -50px));
+        }
+        .section-divider {
+            position: relative;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #a78bfa, transparent);
+            animation: wave 3s infinite;
+            margin: 2rem 0;
+        }
+        @keyframes wave {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .ai-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1e1b4b;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .ai-loader::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            border: 6px solid #60a5fa;
+            border-top-color: #a78bfa;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .glow {
+            text-shadow: 0 0 10px rgba(96, 165, 250, 0.8), 0 0 20px rgba(167, 139, 250, 0.6);
+        }
+        .neural-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+        }
+        .glitch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+        .glitch-overlay::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(96, 165, 250, 0.1);
+            animation: glitch 1s infinite;
+        }
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 27, 75, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+        nav div {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            animation: holographic 4s infinite;
+        }
+        @keyframes holographic {
+            0% { transform: rotateY(0deg) rotateX(0deg); }
+            50% { transform: rotateY(10deg) rotateX(5deg); }
+            100% { transform: rotateY(0deg) rotateX(0deg); }
+        }
+        nav h1::after {
+            content: 'Darshan R';
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: transparent;
+            text-shadow: 0 0 5px #a78bfa, 0 0 10px #60a5fa;
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        nav a {
+            color: #e0f2fe;
+            text-decoration: none;
+            margin-left: 1rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #c4b5fd;
+        }
+        section {
+            position: relative;
+            padding: 5rem 2rem;
+        }
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        #home .hero-container {
+            position: relative;
+            z-index: 10;
+        }
+        #home img {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            border: 4px solid #a78bfa;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+            position: relative;
+            z-index: 11;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        #home h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: #e0f2fe;
+            position: relative;
+            animation: holographic 4s infinite;
+            z-index: 11;
+        }
+        #home h1::after {
+            content: 'Darshan R';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: transparent;
+            text-shadow: 0 0 5px #a78bfa, 0 0 10px #60a5fa;
+            animation: pulse-glow 2s infinite;
+            z-index: 11;
+        }
+        #home p {
+            font-size: 1.25rem;
+            margin: 1rem 0;
+            z-index: 11;
+            position: relative;
+        }
+        #home a {
+            display: inline-block;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+            z-index: 11;
+            position: relative;
+        }
+        #home a:hover {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+        #hero-sphere {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            z-index: 5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #a78bfa;
+        }
+        p, ul {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            position: relative;
+            background: rgba(30, 27, 75, 0.5);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            transition: transform 0.3s ease;
+            min-height: 200px;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            font-size: 0.875rem;
+        }
+        .card a {
+            color: #c4b5fd;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+        .card a:hover {
+            text-decoration: underline;
+        }
+        .card img {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 0.5rem;
+        }
+        .card-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .details-content {
+            display: none;
+            margin-top: 1rem;
+        }
+        .details-content.show {
+            display: block;
+        }
+        .details-toggle {
+            display: inline-block;
+            color: #ff6f61;
+            text-decoration: none;
+            margin-top: 0.5rem;
+            cursor: pointer;
+        }
+        .details-toggle:hover {
+            text-decoration: underline;
+        }
+        .bg-alt {
+            background: rgba(30, 27, 75, 0.5);
+        }
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        #chatbot {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            background: rgba(30, 27, 75, 0.9);
+            border-radius: 1rem;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        #chatbot-header {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #chatbot-messages {
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .chat-message {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+        .chat-message.user {
+            background: #60a5fa;
+            align-self: flex-end;
+            margin-left: auto;
+            max-width: 80%;
+        }
+        .chat-message.bot {
+            background: #a78bfa;
+            align-self: flex-start;
+            max-width: 80%;
+        }
+        #chatbot-input {
+            display: flex;
+            padding: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        #chatbot-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0f2fe;
+        }
+        #chatbot-input button {
+            margin-left: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #60a5fa;
+            border: none;
+            border-radius: 0.5rem;
+            color: #fff;
+            cursor: pointer;
+        }
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+            z-index: 1001;
+        }
+        #genai-showcase canvas {
+            width: 100%;
+            height: 400px;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #a78bfa 20%, transparent 80%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            transition: background 0.3s;
+        }
+        .cursor-trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #60a5fa;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0.5;
+        }
+        #contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 1rem 0;
+        }
+        #contact-form input,
+        #contact-form textarea {
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0f2fe;
+            font-size: 1rem;
+        }
+        #contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        #contact-form button {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            color: #fff;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #contact-form button:hover {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+        .social-bar {
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 90;
+        }
+        .social-bar a {
+            display: block;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        .social-bar a img {
+            width: 32px;
+            height: 32px;
+            transition: transform 0.3s;
+        }
+        .social-bar a img:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+        .progress-bar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        .progress {
+            height: 10px;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .counter-item {
+            text-align: center;
+        }
+        .counter-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+        .counter-label {
+            font-size: 1rem;
+        }
+        @media (max-width: 768px) {
+            #home .hero-container {
+                padding: 1rem;
+            }
+            #home img {
+                width: 100px;
+                height: 100px;
+            }
+            #home h1 {
+                font-size: 2rem;
+            }
+            #home p {
+                font-size: 1rem;
+            }
+            #hero-sphere {
+                width: 150px;
+                height: 150px;
+            }
+            .social-bar {
+                left: 10px;
+                gap: 0.5rem;
+            }
+            .social-bar a img {
+                width: 24px;
+                height: 24px;
+            }
+            .card {
+                min-height: 250px;
+            }
+            #chatbot {
+                width: 90%;
+                bottom: 70px;
+                right: 5%;
+            }
+            #chatbot-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="ai-loader" class="ai-loader"></div>
+    <div id="particles-js"></div>
+    <canvas id="neural-canvas" class="neural-canvas"></canvas>
+    <div class="glitch-overlay"></div>
+    <div id="custom-cursor" class="custom-cursor"></div>
+
+    <div class="social-bar">
+        <a href="https://linkedin.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn"></a>
+        <a href="https://github.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub"></a>
+        <a href="https://twitter.com" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/sco/thumb/9/9f/Twitter_bird_logo_2012.svg/1200px-Twitter_bird_logo_2012.svg.png" alt="Twitter"></a>
+    </div>
+
+    <div id="content">
+        <nav>
+            <div>
+                <h1 class="glow">Darshan R</h1>
+                <div>
+                    <a href="#home" class="glow">Home</a>
+                    <a href="#about" class="glow">About</a>
+                    <a href="#skills" class="glow">Skills</a>
+                    <a href="#genai-showcase" class="glow">GenAI Showcase</a>
+                    <a href="#projects" class="glow">Projects</a>
+                    <a href="#certifications" class="glow">Certifications</a>
+                    <a href="#contact" class="glow">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <section id="home" class="section">
+            <div class="hero-container">
+                <canvas id="hero-sphere"></canvas>
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=2070" alt="Profile">
+                <h1 class="glow">Darshan R</h1>
+                <p class="glow">BCA Student | AI Innovator | Tech Enthusiast</p>
+                <p>Building the future with intelligent AI solutions and creative technology.</p>
+                <a href="#contact" class="glow">Connect with Me</a>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="about" class="section parallax">
+            <div class="container">
+                <h2 class="glow">About Me</h2>
+                <p>I’m a 4th-semester BCA student at Bangalore North University (CGPA: 8.9), passionate about Artificial Intelligence and innovative tech solutions. I aim to create impactful AI-driven projects, leveraging my skills in programming, web development, and data analysis. I’m a quick learner, eager to explore new ideas and contribute to the AI revolution.</p>
+                <p>Education:</p>
+                <ul>
+                    <li>BCA, Bangalore North University (2023 - Present, CGPA: 8.9)</li>
+                    <li>12th Standard (PUC), 2023 - Above 80%</li>
+                    <li>10th Standard (KSSEB), 2021 - Above 70%</li>
+                </ul>
+                <div class="counter-grid">
+                    <div class="counter-item">
+                        <div class="counter-number" data-target="8.9">0</div>
+                        <div class="counter-label">CGPA</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-target="4">0</div>
+                        <div class="counter-label">Projects</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-target="5">0</div>
+                        <div class="counter-label">Certifications</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="skills" class="section bg-alt parallax">
+            <div class="container">
+                <h2 class="glow">Skills</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3 class="glow">Programming</h3>
+                        <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+                        <p>C, Java, Python</p>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Proficient in writing efficient code for AI and web applications.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <h3 class="glow">Web Development</h3>
+                        <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+                        <p>HTML, CSS, JavaScript, WordPress</p>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Built responsive, user-friendly websites with modern frameworks.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <h3 class="glow">AI/ML</h3>
+                        <div class="progress-bar"><div class="progress" style="width: 70%;"></div></div>
+                        <p>EDA Techniques, Basic ML Concepts, Google Colab</p>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Experienced in data analysis and model experimentation.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <h3 class="glow">Tools</h3>
+                        <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+                        <p>Git (Basics), VS Code</p>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Skilled in version control and development environments.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h3 class="glow" style="font-size: 1.25rem; font-weight: 600;">Soft Skills</h3>
+                    <ul>
+                        <li>Creativity & Innovation: Developed a unique GenAI excuse generator.</li>
+                        <li>Critical Thinking: Identified trends in EDA projects through visualizations.</li>
+                        <li>Versatility & Flexibility: Adapted to tools like WordPress, Python, Colab.</li>
+                        <li>Team Collaboration: Worked with peers on EDA visualizations.</li>
+                        <li>Attention to Detail: Ensured cross-browser compatibility in web designs.</li>
+                        <li>Adaptability: Self-taught Python and AI concepts online.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="genai-showcase" class="section parallax">
+            <div class="container">
+                <h2 class="glow">GenAI Showcase</h2>
+                <p>Explore a visual representation of my GenAI Excuse Generator project, powered by AI to create realistic excuses with dynamic neural network simulations.</p>
+                <canvas id="genai-canvas"></canvas>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="projects" class="section parallax">
+            <div class="container">
+                <h2 class="glow">Projects</h2>
+                <div class="grid">
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">GenAI-Based Excuse Generator</h3>
+                        <p>Built an AI-powered tool using NLP to generate excuses with image-proof functionality.</p>
+                        <a href="https://intelligent-excuse-generator-by-darshan.streamlit.app/" target="_blank" class="glow">View Project</a>
+                        <div class="details-content">
+                            <h4 class="glow">Impact</h4>
+                            <p>Showcased NLP capabilities with practical applications.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Exploratory Data Analysis (EDA)</h3>
+                        <p>Analyzed a 10,000-row dataset with Python, visualizing 3 key trends.</p>
+                        <a href="#" class="glow">View Project</a>
+                        <div class="details-content">
+                            <h4 class="glow">Impact</h4>
+                            <p>Identified actionable insights through data visualization.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Personal Portfolio Website</h3>
+                        <p>Designed a responsive WordPress portfolio showcasing 5+ projects.</p>
+                        <a href="#" class="glow">View Project</a>
+                        <div class="details-content">
+                            <h4 class="glow">Impact</h4>
+                            <p>Enhanced online presence with a professional portfolio.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Static Web Page</h3>
+                        <p>Created a responsive single-page site with mobile-first design.</p>
+                        <a href="#" class="glow">View Project</a>
+                        <div class="details-content">
+                            <h4 class="glow">Impact</h4>
+                            <p>Demonstrated skills in responsive web design.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="certifications" class="section bg-alt parallax">
+            <div class="container">
+                <h2 class="glow">Certifications & Training</h2>
+                <div class="space-y-4">
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Mentorship Program on Artificial Intelligence (L2LUTIECH Global)</h3>
+                        <p>Completed an online internship, demonstrating enthusiasm in AI.</p>
+                        <p style="color: #bfdbfe;">Certificate ID: LEDCC1814</p>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Gained hands-on experience in AI concepts.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Mentorship Program on Artificial Intelligence (Deevelo X & Launched Global)</h3>
+                        <p>Completed internship from 01/03/2025 to 30/04/2025, excelling in AI.</p>
+                        <p style="color: #bfdbfe;">Certificate ID: LEDINT03-AIO41</p>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Developed advanced AI skills during internship.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Artificial Intelligence Fundamentals - IBM SkillsBuild</h3>
+                        <p>Mastered core AI concepts through IBM’s training.</p>
+                        <a href="#" class="glow">View Certificate</a>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Learned foundational AI principles.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Customer Engagement: Communication and Personality Dynamics - IBM SkillsBuild</h3>
+                        <p>Developed skills in communication and dynamics.</p>
+                        <a href="#" class="glow">View Certificate</a>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Enhanced interpersonal communication skills.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                    <div class="card">
+                        <canvas class="card-canvas"></canvas>
+                        <h3 class="glow">Customer Engagement: Problem Solving and Process Controls - IBM SkillsBuild</h3>
+                        <p>Learned advanced problem-solving techniques.</p>
+                        <a href="#" class="glow">View Certificate</a>
+                        <div class="details-content">
+                            <h4 class="glow">Details</h4>
+                            <p>Mastered problem-solving strategies.</p>
+                        </div>
+                        <a href="#" class="details-toggle glow">Show Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="contact" class="section parallax">
+            <div class="container">
+                <h2 class="glow">Contact Me</h2>
+                <p>I’m open to internships, freelance opportunities, and entry-level roles in AI/ML, Web Development, and Data Analysis.</p>
+                <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+                <p style="margin-top: 1rem;">Languages: Fluent in English & Kannada; good spoken skills in Hindi, Tamil, Telugu.</p>
+            </div>
+        </section>
+    </div>
+
+    <button id="chatbot-toggle" class="glow">💬</button>
+    <div id="chatbot">
+        <div id="chatbot-header">
+            <span>AI Assistant</span>
+            <button id="chatbot-close">✖</button>
+        </div>
+        <div id="chatbot-messages"></div>
+        <div id="chatbot-input">
+            <input type="text" id="chatbot-message" placeholder="Ask me anything...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Hide loader
+        setTimeout(() => {
+            const loader = document.getElementById('ai-loader');
+            if (loader) loader.style.display = 'none';
+        }, 2000);
+
+        window.onload = () => {
+            const cursor = document.getElementById('custom-cursor');
+            const trails = [];
+            const maxTrails = 10;
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX - 10 + 'px';
+                cursor.style.top = e.clientY - 10 + 'px';
+
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                trail.style.left = e.clientX - 5 + 'px';
+                trail.style.top = e.clientY - 5 + 'px';
+                document.body.appendChild(trail);
+                trails.push(trail);
+
+                if (trails.length > maxTrails) {
+                    const oldTrail = trails.shift();
+                    oldTrail.remove();
+                }
+
+                setTimeout(() => {
+                    trail.style.opacity = '0';
+                    setTimeout(() => {
+                        trail.remove();
+                    }, 300);
+                }, 500);
+            });
+
+            if (typeof tsParticles !== 'undefined') {
+                tsParticles.load("particles-js", {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: ["#60a5fa", "#a78bfa", "#f9a8d4"] },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: { enable: true, distance: 150, color: "#60a5fa", opacity: 0.4, width: 1 },
+                        move: { enable: true, speed: 2, direction: "none", random: false, straight: false, out_mode: "out", bounce: false }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true },
+                        modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+                    },
+                    retina_detect: true
+                });
+            }
+
+            const neuralCanvas = document.getElementById('neural-canvas');
+            const neuralCtx = neuralCanvas.getContext('2d');
+            neuralCanvas.width = window.innerWidth;
+            neuralCanvas.height = window.innerHeight;
+
+            const nodes = [];
+            const numNodes = 30;
+            for (let i = 0; i < numNodes; i++) {
+                nodes.push({
+                    x: Math.random() * neuralCanvas.width,
+                    y: Math.random() * neuralCanvas.height,
+                    radius: Math.random() * 5 + 2,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    glow: 0,
+                });
+            }
+
+            let mouseX = 0;
+            let mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateNeural() {
+                neuralCtx.clearRect(0, 0, neuralCanvas.width, neuralCanvas.height);
+                neuralCtx.strokeStyle = 'rgba(96, 165, 250, 0.5)';
+                neuralCtx.fillStyle = '#a78bfa';
+
+                nodes.forEach(node => {
+                    node.x += node.vx;
+                    node.y += node.vy;
+
+                    if (node.x < 0 || node.x > neuralCanvas.width) node.vx *= -1;
+                    if (node.y < 0 || node.y > neuralCanvas.height) node.vy *= -1;
+
+                    const distToMouse = Math.hypot(node.x - mouseX, node.y - mouseY);
+                    node.glow = Math.max(0, 1 - distToMouse / 200);
+
+                    neuralCtx.beginPath();
+                    neuralCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+                    neuralCtx.fill();
+                    neuralCtx.shadowBlur = 20;
+                    neuralCtx.shadowColor = `rgba(167, 139, 250, ${node.glow})`;
+                    neuralCtx.fill();
+
+                    nodes.forEach(otherNode => {
+                        if (node !== otherNode) {
+                            const dist = Math.hypot(node.x - otherNode.x, node.y - otherNode.y);
+                            if (dist < 120) {
+                                neuralCtx.beginPath();
+                                neuralCtx.moveTo(node.x, node.y);
+                                neuralCtx.lineTo(otherNode.x, otherNode.y);
+                                neuralCtx.stroke();
+                            }
+                        }
+                    });
+                });
+
+                requestAnimationFrame(animateNeural);
+            }
+            animateNeural();
+
+            const heroCanvas = document.getElementById('hero-sphere');
+            const heroCtx = heroCanvas.getContext('2d');
+            heroCanvas.width = 200;
+            heroCanvas.height = 200;
+
+            const sphereParticles = [];
+            const numSphereParticles = 50;
+            for (let i = 0; i < numSphereParticles; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos((Math.random() * 2) - 1);
+                const radius = 60;
+                sphereParticles.push({
+                    theta,
+                    phi,
+                    radius,
+                    speed: Math.random() * 0.02 + 0.01,
+                });
+            }
+
+            function animateSphere() {
+                heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                heroCtx.translate(100, 100);
+
+                sphereParticles.forEach(particle => {
+                    particle.theta += particle.speed;
+
+                    const x = particle.radius * Math.sin(particle.phi) * Math.cos(particle.theta);
+                    const y = particle.radius * Math.sin(particle.phi) * Math.sin(particle.theta);
+                    const z = particle.radius * Math.cos(particle.phi);
+
+                    const scale = 200 / (200 + z);
+                    const projX = x * scale;
+                    const projY = y * scale;
+
+                    heroCtx.beginPath();
+                    heroCtx.arc(projX, projY, 2 * scale, 0, Math.PI * 2);
+                    heroCtx.fillStyle = `rgba(96, 165, 250, ${scale})`;
+                    heroCtx.fill();
+
+                    sphereParticles.forEach(otherParticle => {
+                        if (particle !== otherParticle) {
+                            const otherX = otherParticle.radius * Math.sin(otherParticle.phi) * Math.cos(otherParticle.theta);
+                            const otherY = otherParticle.radius * Math.sin(otherParticle.phi) * Math.sin(otherParticle.theta);
+                            const otherZ = otherParticle.radius * Math.cos(otherParticle.phi);
+                            const otherScale = 200 / (200 + otherZ);
+                            const otherProjX = otherX * otherScale;
+                            const otherProjY = otherY * otherScale;
+
+                            const dist = Math.hypot(projX - otherProjX, projY - otherProjY);
+                            if (dist < 50) {
+                                heroCtx.beginPath();
+                                heroCtx.moveTo(projX, projY);
+                                heroCtx.lineTo(otherProjX, otherProjY);
+                                heroCtx.strokeStyle = `rgba(167, 139, 250, ${scale * 0.5})`;
+                                heroCtx.stroke();
+                            }
+                        }
+                    });
+                });
+
+                heroCtx.translate(-100, -100);
+                requestAnimationFrame(animateSphere);
+            }
+            animateSphere();
+
+            const genaiCanvas = document.getElementById('genai-canvas');
+            const genaiCtx = genaiCanvas.getContext('2d');
+            genaiCanvas.width = genaiCanvas.clientWidth;
+            genaiCanvas.height = 400;
+
+            const genaiParticles = [];
+            const numGenaiParticles = 100;
+            for (let i = 0; i < numGenaiParticles; i++) {
+                genaiParticles.push({
+                    x: Math.random() * genaiCanvas.width,
+                    y: Math.random() * genaiCanvas.height,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    targetX: 0,
+                    targetY: 0,
+                });
+            }
+
+            const brainShape = [
+                { x: genaiCanvas.width / 2 - 50, y: 100 },
+                { x: genaiCanvas.width / 2 + 50, y: 100 },
+                { x: genaiCanvas.width / 2 + 70, y: 150 },
+                { x: genaiCanvas.width / 2 + 50, y: 200 },
+                { x: genaiCanvas.width / 2 - 50, y: 200 },
+                { x: genaiCanvas.width / 2 - 70, y: 150 },
+            ];
+
+            let shapeIndex = 0;
+            genaiParticles.forEach((particle, i) => {
+                const point = brainShape[i % brainShape.length];
+                particle.targetX = point.x;
+                particle.targetY = point.y;
+            });
+
+            function animateGenAI() {
+                genaiCtx.clearRect(0, 0, genaiCanvas.width, genaiCanvas.height);
+                genaiCtx.strokeStyle = 'rgba(96, 165, 250, 0.5)';
+                genaiCtx.fillStyle = '#a78bfa';
+
+                genaiParticles.forEach(particle => {
+                    const dx = particle.targetX - particle.x;
+                    const dy = particle.targetY - particle.y;
+                    particle.x += dx * 0.05 + particle.vx;
+                    particle.y += dy * 0.05 + particle.vy;
+
+                    if (Math.random() < 0.01) {
+                        particle.vx = (Math.random() - 0.5) * 2;
+                        particle.vy = (Math.random() - 0.5) * 2;
+                    }
+
+                    genaiCtx.beginPath();
+                    genaiCtx.arc(particle.x, particle.y, 3, 0, Math.PI * 2);
+                    genaiCtx.fill();
+
+                    genaiParticles.forEach(otherParticle => {
+                        if (particle !== otherParticle) {
+                            const dist = Math.hypot(particle.x - otherParticle.x, particle.y - otherParticle.y);
+                            if (dist < 50) {
+                                genaiCtx.beginPath();
+                                genaiCtx.moveTo(particle.x, particle.y);
+                                genaiCtx.lineTo(otherParticle.x, otherParticle.y);
+                                genaiCtx.stroke();
+                            }
+                        }
+                    });
+                });
+
+                requestAnimationFrame(animateGenAI);
+            }
+            animateGenAI();
+
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                document.querySelectorAll('.section').forEach((section) => {
+                    gsap.fromTo(section, 
+                        { scale: 0.5, opacity: 0, borderRadius: '50%' },
+                        {
+                            scrollTrigger: {
+                                trigger: section,
+                                start: 'top 80%',
+                                toggleActions: 'play none none none',
+                            },
+                            scale: 1,
+                            opacity: 1,
+                            borderRadius: '0%',
+                            duration: 1,
+                            ease: 'power3.out',
+                        }
+                    );
+
+                    if (section.classList.contains('parallax')) {
+                        ScrollTrigger.create({
+                            trigger: section,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            onUpdate: (self) => {
+                                section.style.setProperty('--scroll-progress', self.progress);
+                            },
+                        });
+                    }
+
+                    const startColorDark = { r: 30, g: 27, b: 75 };
+                    const endColorDark = { r: 76, g: 29, b: 149 };
+
+                    gsap.to(document.body, {
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: true,
+                        },
+                        background: `linear-gradient(135deg, rgb(${startColorDark.r}, ${startColorDark.g}, ${startColorDark.b}), rgb(${endColorDark.r}, ${endColorDark.g}, ${endColorDark.b}))`,
+                    });
+                });
+
+                document.querySelectorAll('h2').forEach((heading) => {
+                    const text = heading.textContent;
+                    heading.textContent = '';
+                    let i = 0;
+                    const type = () => {
+                        if (i < text.length) {
+                            heading.textContent += text.charAt(i);
+                            i++;
+                            setTimeout(type, 100);
+                        } else {
+                            heading.style.borderRight = 'none';
+                        }
+                    };
+                    ScrollTrigger.create({
+                        trigger: heading,
+                        start: 'top 80%',
+                        onEnter: () => type(),
+                    });
+                });
+
+                document.querySelectorAll('.progress').forEach((bar) => {
+                    ScrollTrigger.create({
+                        trigger: bar,
+                        start: 'top 80%',
+                        onEnter: () => {
+                            bar.style.width = bar.style.width;
+                        },
+                    });
+                });
+
+                gsap.from('.social-bar a', {
+                    opacity: 0,
+                    x: -50,
+                    stagger: 0.2,
+                    duration: 0.8,
+                    ease: 'bounce.out',
+                });
+
+                document.querySelectorAll('.counter-number').forEach((counter) => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    ScrollTrigger.create({
+                        trigger: counter,
+                        start: 'top 80%',
+                        onEnter: () => {
+                            let value = 0;
+                            const step = target / 50;
+                            const updateCounter = () => {
+                                if (value < target) {
+                                    value += step;
+                                    counter.textContent = value.toFixed(1);
+                                    setTimeout(updateCounter, 20);
+                                } else {
+                                    counter.textContent = target.toFixed(target % 1 === 0 ? 0 : 1);
+                                }
+                            };
+                            updateCounter();
+                        },
+                    });
+                });
+            }
+
+            document.querySelectorAll('.card').forEach((card) => {
+                const canvas = card.querySelector('.card-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                canvas.width = card.offsetWidth;
+                canvas.height = card.offsetHeight;
+
+                const glowParticles = [];
+                let isHovering = false;
+
+                card.addEventListener('mouseenter', () => {
+                    isHovering = true;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    isHovering = false;
+                });
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    if (Math.random() < 0.3) {
+                        glowParticles.push({
+                            x,
+                            y,
+                            radius: Math.random() * 2 + 1,
+                            life: 40,
+                            vx: (Math.random() - 0.5) * 1,
+                            vy: (Math.random() - 0.5) * 1,
+                        });
+                    }
+                });
+
+                function animateGlow() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = 'rgba(96, 165, 250, 0.6)';
+
+                    if (isHovering) {
+                        glowParticles.forEach((particle, index) => {
+                            particle.x += particle.vx;
+                            particle.y += particle.vy;
+                            particle.life--;
+
+                            if (particle.life <= 0) {
+                                glowParticles.splice(index, 1);
+                                return;
+                            }
+
+                            ctx.beginPath();
+                            ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                            ctx.globalAlpha = particle.life / 40;
+                            ctx.fill();
+                        });
+                    }
+
+                    requestAnimationFrame(animateGlow);
+                }
+                animateGlow();
+
+                const detailsToggle = card.querySelector('.details-toggle');
+                const detailsContent = card.querySelector('.details-content');
+
+                if (detailsToggle && detailsContent) {
+                    detailsToggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const isVisible = detailsContent.classList.contains('show');
+                        detailsContent.classList.toggle('show');
+                        detailsToggle.textContent = isVisible ? 'Show Details' : 'Hide Details';
+                    });
+                }
+            });
+
+            const chatbot = document.getElementById('chatbot');
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotClose = document.getElementById('chatbot-close');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-message');
+
+            chatbotToggle.addEventListener('click', () => {
+                chatbot.style.display = 'flex';
+                chatbotToggle.style.display = 'none';
+                addBotMessage("Hi! I'm Darshan's AI assistant. How can I help you today?");
+            });
+
+            chatbotClose.addEventListener('click', () => {
+                chatbot.style.display = 'none';
+                chatbotToggle.style.display = 'block';
+            });
+
+            function addBotMessage(message) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'chat-message bot';
+                msgDiv.textContent = message;
+                chatbotMessages.appendChild(msgDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            function addUserMessage(message) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'chat-message user';
+                msgDiv.textContent = message;
+                chatbotMessages.appendChild(msgDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            window.sendMessage = function() {
+                const message = chatbotInput.value.trim();
+                if (!message) return;
+                addUserMessage(message);
+                chatbotInput.value = '';
+
+                setTimeout(() => {
+                    let response = "I'm here to help! What would you like to know?";
+                    if (message.toLowerCase().includes('project')) {
+                        response = "Darshan has worked on some amazing projects! Check out the GenAI Excuse Generator, which uses NLP to create excuses with image-proof functionality. You can view it in the Projects section.";
+                    } else if (message.toLowerCase().includes('skill')) {
+                        response = "Darshan is skilled in programming (C, Java, Python), web development (HTML, CSS, JavaScript, WordPress), and AI/ML (EDA, basic ML concepts, Google Colab). He also has strong soft skills like creativity and adaptability.";
+                    } else if (message.toLowerCase().includes('contact')) {
+                        response = "You can reach Darshan using the contact form above. He's based in Bangalore, India.";
+                    }
+                    addBotMessage(response);
+                }, 500);
+            };
+
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+        };
+    </script>
+</body>
+</html>

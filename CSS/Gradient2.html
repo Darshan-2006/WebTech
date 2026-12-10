@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "RetroBritish-DemoVersion-Regular";
+        src: url("RetroBritish-DemoVersion-Regular.otf");
+    }
+    @font-face {
+        font-family: "Animal Chariot";
+        src: url("Animal Chariot.ttf");
+    }
+    button{
+        height: 65px;
+        width: 450px;
+        margin: 10% 0% 0% 25%;
+        font-size: 2rem;
+        background: linear-gradient(red,darkred, black,darkgrey,white);
+        border: none;
+        color: white;
+        border-radius: 20px;
+        outline: 4px black;
+        outline-offset: 7px;
+    }
+    h1{
+        font-size: 18vw;
+        text-align: center;
+        margin-top: 10%;
+        font-family: "RetroBritish-DemoVersion-Regular", sans-serif, Arial, Helvetica, sans-serif;
+        text-transform: uppercase;
+        font-weight: 100;
+        letter-spacing: 30px;
+        background: linear-gradient(darkred, black,darkgrey,white,red);
+        color: transparent;
+        background-clip: text;
+        -webkit-text-stroke: black;
+    }
+    h2{
+        font-size: 12rem;
+        text-align: center;
+        margin-top: 10%;
+        font-family: "Animal Chariot", sans-serif, Arial, Helvetica, sans-serif;
+        text-transform: uppercase;
+        font-weight: 900;
+        background: linear-gradient(darkred, black,darkgrey,white,red);
+        letter-spacing: 30px;
+        color: transparent;
+        background-clip: text;
+        -webkit-text-stroke: black,red,darkred
+    } 
+     body{
+        background: url(https://images7.alphacoders.com/138/thumb-1920-1380347.png);
+        background-size: cover;
+     }
+     *{
+        margin: 0;
+     }
+     .mask{
+        height: 100vh;
+        width: 100%;
+        background: linear-gradient(to right, black,transparent);
+     }
+      div{
+        height: 400px;
+        width: 500px;
+        margin: auto;
+        margin-top: 10%;
+      }
+      .rg-1{
+        background: radial-gradient(red, orange, yellow);
+      }
+      .rg-2{
+        height: 500px;
+        background: radial-gradient(circle at 10% 20%,black, white 5%, darkgrey);
+        border-radius: 50%;
+      }
+      .cg-1{
+        background: conic-gradient(red,green,yellow,blue,brown,pink,cyan);
+      } 
+</style>
+<body>
+    <button type="submit">Click Here</button>
+    <h1>DARSHAN</h1>
+    <h2>DARSHAN </h2>
+    <div class="mask"></div>
+
+
+    <!-- Radial Gradient -->
+     <div class="rg-1"></div>
+     <div class="rg-2"></div>
+    <!-- Conicic gradient -->
+     <div class="cg-1"></div>
+</body>
+</html>

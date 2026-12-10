@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: "go3v2";
+            src: url("go3v2.ttf");
+        }
+        @font-face {
+        font-family: "RetroBritish-DemoVersion-Regular";
+        src: url("RetroBritish-DemoVersion-Regular.otf");
+        }
+        h1{
+            font-size: 12rem;
+            text-align: center;
+            text-transform: uppercase;
+            font-family: "go3v2";
+            letter-spacing: 30px;
+            text-shadow: 5px 5px 0px darkred;
+            box-shadow: 5px 5px 5px 0px black;
+        }
+        h1::first-letter{
+            color: darkred;
+            font-size: 16rem;
+            margin-top: 10%;
+            background: linear-gradient(red,darkred);
+            color: transparent;
+            background-clip: text;
+            -webkit-text-stroke: black;
+            text-shadow: 5px 5px 0px black;
+        }
+        h3::first-line{
+            font-size: 12rem;
+            background: linear-gradient(red,darkred);
+            color: transparent;
+            background-clip: text;
+            -webkit-text-stroke: black;
+            font-family: "RetroBritish-DemoVersion-Regular", sans-serif, Arial, Helvetica, sans-serif;
+        }
+        span{
+            color: crimson;
+            font-size: 10rem;
+            background-color: whitesmoke;
+        }
+        h1::before{
+            content: "🐉";
+        }
+        h1::after{
+            content: "🎌";
+        }
+        p::selection{
+            background-color: aquamarine;
+            color: red;
+        }
+         li{
+            font-size: 2rem;
+            font-family: "go3v2";
+         }
+         li::marker{
+            content: "😍";
+         }
+         input{
+            height: 65px;
+            width: 550px;
+            font-size: 1.5rem;
+            padding-left: 10px;
+         }
+         input::placeholder{
+            color: rgba(139, 0, 0, 0.518);
+            font-family: "go3v2";
+         }
+         p{
+            font-size: 2rem;
+         }
+         p::first-line{
+            color: darkblue;
+         }
+    </style>
+</head>
+<body>
+    <span>Darshan</span>
+    <h1>Darshan</h1>
+    <h3>Darshan</h3>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur vitae iusto quibusdam temporibus placeat dignissimos quo accusamus? Id provident accusantium necessitatibus, nesciunt laudantium consequatur ratione ea, iure laboriosam debitis nobis, aliquid exercitationem nulla reprehenderit consequuntur dignissimos quasi earum fugiat quas doloribus est iusto dicta ullam velit? Perferendis in inventore unde dolor aspernatur, ducimus est saepe, magnam officiis ullam iste earum aut provident doloremque corporis consequuntur voluptatibus molestiae? Tempore, eos!</p>
+
+    <ul>
+        <li>Darshan</li>
+        <li>Darshan</li>
+        <li>Darshan</li>
+        <li>Darshan</li>
+        <li>Darshan</li>
+    </ul>
+    <hr>
+    <input type="text" name="" id="" placeholder="Start typing...">
+</body>
+</html>

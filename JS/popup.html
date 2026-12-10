@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function show(){
+            alert("Hello I'm Darshan!!")
+    }
+    </script>
+    <button onclick="show()">SHOW</button>
+    <hr color="blue">
+
+
+    <!-- Confirm -->
+
+    <button onclick="addData()">ADD</button>
+    <script>
+        addData = function(){
+            let confirmation = confirm("DO YOU REALLY WANT TO ADD DATA!!")
+            console.log(confirmation)
+            if (confirmation) {
+                // console.log("DATA ADDED")
+                let userName = prompt("Enter Your Name :")
+                let age = prompt("Enter Your Age :")
+                localStorage.setItem("Name",userName)
+                localStorage.setItem("Age",age)
+            } else {
+                    console.log("DATA NOT ADDED")
+            }
+        }
+        </script>
+
+         <button onclick="removeData()">REMOVE</button>
+    <script>
+        removeData = function(){
+            let remove = confirm("DO YOU REALLY WANT TO DELETE THE DATA!!")
+            console.log(remove)
+            if (remove) {
+                // console.log("DATA ADDED")
+                localStorage.removeItem("Name")
+                localStorage.removeItem("Age")
+                console.log("DATA REMOVED SUCCESSFULLY!!")
+            } else {
+                    console.log("DATA NOT REMOVED")
+            }
+        }
+        
+    </script>
+    <hr color="red">
+
+    <button onclick="acceptUserData">Show</button>
+    <script>
+        function acceptUserData(){
+            let userInput = prompt("Enter User Name")
+            console.log("User Entered is ",userInput)
+        }
+    </script>
+</body>
+</html>

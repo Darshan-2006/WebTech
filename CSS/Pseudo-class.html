@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "RetroBritish-DemoVersion-Regular";
+        src: url("RetroBritish-DemoVersion-Regular.otf");
+    }
+    @font-face {
+        font-family: "Starborn";
+        src: url("Starborn.otf");
+    }
+    @font-face {
+        font-family: "Animal Chariot";
+        src: url("Animal Chariot.ttf");
+    }
+    .links{
+        text-decoration: none;
+        font-size: 2.5rem;
+        font-family:"RetroBritish-DemoVersion-Regular";
+        line-height: 5rem;
+    }
+    .links>a:link{
+        color: darkred;
+    }
+    .links>a:active{
+        color: black;
+    }
+    .links>a:visited{
+        color: red;
+    }
+    button{
+        height: 65px;
+        width: 450px;
+        margin: 10% 0% 0% 25%;
+        font-size: 2rem;
+        background: linear-gradient(25deg,black,red,darkred,black);
+        border: none;
+        color: white;
+        border-radius: 20px;
+        outline: 4px black solid;
+        outline-offset: 7px;
+        transition: all 400ms ease-in;
+    }
+    button:active{
+        transform: scale(0.9);
+    }
+    button:hover{
+        border: none;
+        outline: 4px white solid;
+        outline-offset: -12px;
+    }
+    .links>a:hover{
+        font-size: 5rem;
+        font-family: "Starborn";
+        color: black;
+        text-shadow: 5px 5px 0px whitesmoke;
+        font-weight: 900;
+        letter-spacing: 6px;
+    }
+    input{
+        height: 60px;
+        width: 600px;
+        margin-left: 10%;
+        font-size: 2rem;
+    }
+    .name-field{
+        border-color: transparent transparent black transparent;
+        outline: none;
+    }
+    .name-field:focus{
+        outline: none;
+        background-color: aqua;
+        border-color: transparent transparent blue transparent;
+    }
+    .search{
+        width: 60px;
+        border-radius: 100px;
+        border: 3px black solid;
+        transition: all 1s linear;
+    }
+    .search:focus{
+        outline: none;
+        border: 3px powderblue solid;
+        width: 600px;
+    }
+    .wrap h1:first-child{
+        color: red;
+        font-size: 3rem;
+        font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        -webkit-text-stroke: 2px black;
+    }
+    .wrap h1:last-child{
+        color: red;
+        font-size: 3rem;
+        font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        -webkit-text-stroke: 2px black;
+    }
+    .wrap h1:nth-child(8){
+        color: blue;
+        font-size: 3rem;
+        font-family: 'Times New Roman', Times, serif;
+        -webkit-text-stroke: 2px black;
+    } 
+     .wrap h1:nth-child(even){
+        color: aliceblue;
+        font-size: 4rem;
+        font-family:'Times New Roman', Times, serif;
+        -webkit-text-stroke: 2px black;
+    }
+     img{
+        width: 300px;
+     }
+     .card{
+        height: 520px;
+        width: 420px;
+        border: 0.5px black solid;
+        text-align: center;
+        margin: auto
+     }
+     .card>img{
+        mix-blend-mode: darken;
+        width: 70%;
+     }
+     .card:has(h2){
+        background-color: silver;
+     }
+     .card:hover{
+        box-shadow: 0px 0px 10px 5px black;
+     }
+     .card>p{
+        color: black;
+        font-family: "Animal Chariot";
+     }
+     .card:not(p){
+        color: red;
+        font-family: "RetroBritish-DemoVersion-Regular";
+     }
+     input[type="checkbox"]:checked{
+        accent-color: red;
+     }
+     input:checked+label{
+        color: red;
+     }
+     .wrap>img{
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        filter: grayscale(100%);
+     }
+     .wrap>img:hover{
+        filter: grayscale(0%);
+     }
+</style>
+<body>
+    
+    <button>Click here</button>
+    <div class="links">
+    <a href="http://www.google.com">google</a> <br>
+    <a href="http://www.facebook.com">facebook</a> <br>
+    <a href="http://www.instagram.com">instagram</a> <br>
+    <a href="http://www.whatsapp.com">whatsapp</a> <br>
+    <a href="http://www.linkdin.com">linkdin</a> <br>
+    <a href="http://www.snapchat.com">snapchat</a> <br>
+    <a href="http://www.youtube.com">youtube</a> <br>
+    <a href="http://www.aratti">aratti</a> <br>
+    </div>
+    <input class="name-field" type="text" name="" id="" placeholder="Start typing..."> <br><br>
+    <input class="search" type="text" name="" id="">
+    <div class="wrap">
+        <h1>This is a 1st child</h1>
+        <h1>This is a 2nd child</h1>
+        <h1>This is a 3rd child</h1>
+        <h1>This is a 4th child</h1>
+        <h1>This is a 5th child</h1>
+        <h1>This is a 6th child</h1>
+        <h1>This is a 7th child</h1>
+        <h1>This is a 8th child</h1>
+        <h1>This is a 9th child</h1>
+        <h1>This is a 10th child</h1>
+    </div>
+
+    <div class="card">
+        <img src="transperent logo.png" alt=""> <br> 
+        <strong>Nissan Skyline R34 GT-R</strong>
+        <p>The Nissan Skyline GT-R R34 is a high-performance sports car produced from 1999 to 2002, celebrated for its advanced technology, handling, and the powerful \(RB26DETT\) twin-turbo 2.6-liter engine. Key features include its potent inline-six engine, advanced ATTESA E-TS all-wheel-drive system, and a multi-link suspension that provide exceptional stability and performance, making it a legend in the JDM (Japanese Domestic Market) car scene. </p>
+        <h2>$150,000</h2>
+    </div>
+    <pre>
+    </pre>
+    <div class="card">
+        <img src="transperent2.png" alt=""> <br> 
+        <strong>The Mitsubishi Lancer Evolution IX (Evo IX)</strong>
+        <p>The Mitsubishi Lancer Evolution IX (Evo IX) was a high-performance sedan produced from 2005 to 2008, known for its turbocharged 2.0-liter MIVEC engine, Active Yaw Control (AYC), and a 6-speed manual transmission on the MR models. Key features included an improved engine with better low-end power, a revised 5-speed gearbox on non-MR models, and a redesigned front bumper with a more efficient air dam.  </p>
+        <h2>$15,643</h2>
+
+        <br><br><br>
+        <hr color="red">
+        <strong>Choose Your Car</strong>
+        <input type="checkbox" name="" id="Nissan Skyline GT-R"><label for="Nissan Skyline GT-R">Nissan Skyline GT-R</label>
+        <input type="checkbox" name="" id="Toyota Supra"><label for="Toyota Supra">Toyota Supra</label>
+        <input type="checkbox" name="" id="Mazda RX-7"><label for="Mazda RX-7">Mazda RX-7</label>
+        <input type="checkbox" name="" id="Honda NSX"><label for="Honda NSX">Honda NSX</label>
+        <input type="checkbox" name="" id="Mitsubishi Lancer Evolution"><label for="Mitsubishi Lancer Evolution">Mitsubishi Lancer Evolution</label>
+
+
+
+        <div class="wrap">
+            <img src="https://images.pexels.com/photos/8105721/pexels-photo-8105721.jpeg" alt="">
+            <img src="https://images.pexels.com/photos/13718611/pexels-photo-13718611.jpeg" alt="">
+            <img src="https://images.pexels.com/photos/17420994/pexels-photo-17420994.jpeg" alt="">
+            <img src="https://images.pexels.com/photos/7391656/pexels-photo-7391656.jpeg" alt="">
+        </div>
+</body>
+</html>

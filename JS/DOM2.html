@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <img src=https://i.pinimg.com/1200x/5a/9d/bd/5a9dbd6eeecf87fe15a590ccd03b2d99.jpg alt="" width="350px" height="" id="imgEle">
+        <button onclick="changeImage()">Change Image</button>
+        <button onclick="previousImage()">Previous Image</button>
+
+        <script>
+            function changeImage(){
+                let imgEle = document.getElementById("imgEle")
+                // console.log(image.src)
+                imgEle.src = "https://i.pinimg.com/1200x/cb/7d/04/cb7d04c1d069e6ee7ae60fe5e5f8f61b.jpg"
+            }
+        </script>
+        <script>
+            function previousImage(){
+                let imgEle = document.getElementById("imgEle")
+                // console.log(image.src)
+                imgEle.src = "https://i.pinimg.com/736x/af/34/a8/af34a8f2d89dd0c6eff23cc1cc557fd6.jpg"
+            }
+        </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="wrap-1">
+        <h1>ADarshan | DARSHAN | darshan</h1>
+        <h1>BDarshan | DARSHAN | darshan</h1>
+        <h1>CDarshan | DARSHAN | darshan</h1>
+        <h1>DDarshan | DARSHAN | darshan</h1>
+    </div>
+    <button onclick="getData()">Fetch</button>
+    <button onclick="getData1()">Fetch All</button>
+    <script>
+        function getData(){
+            let headEle = document.querySelector(".wrap-1>h1")
+            console.log(headEle)
+        }
+    </script>
+    <script>
+        function getData1(){
+            let headEle = document.querySelectorAll(".wrap-1>h1")
+            console.log(headEle)
+            for (i=0; i<headEle.length; i++){
+                console.log(headEle[i].textContent)
+            }
+        }
+    </script>
+    <hr>
+</body>
+</html>

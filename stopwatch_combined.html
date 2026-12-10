@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Stopwatch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0f172a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
+
+        .stopwatch-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .ring {
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.5));
+        }
+
+        circle {
+            fill: transparent;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+
+        .background-ring {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-ring {
+            stroke: #38bdf8;
+            stroke-dasharray: 880;
+            stroke-dashoffset: 880;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        .time-display {
+            position: absolute;
+            top: 155px;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+            display: flex;
+            align-items: baseline;
+        }
+
+        .time-display #milliseconds {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            text-shadow: none;
+            min-width: 45px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .start {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .start:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .stop {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .stop:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .reset {
+            background: linear-gradient(135deg, #64748b, #475569);
+            color: white;
+            box-shadow: 0 4px 15px rgba(100, 116, 139, 0.4);
+        }
+
+        .reset:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(100, 116, 139, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .laps {
+            margin-top: 20px;
+            list-style: none;
+            width: 100%;
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .laps::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .laps::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .laps li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+            font-size: 1.1rem;
+            border-left: 3px solid #38bdf8;
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stopwatch-container">
+        <svg class="ring" width="300" height="300">
+            <circle class="background-ring" cx="150" cy="150" r="140"></circle>
+            <circle class="progress-ring" cx="150" cy="150" r="140"></circle>
+        </svg>
+        <div class="time-display">
+            <span id="minutes">00</span><span class="colon">:</span><span id="seconds">00</span><span class="colon">:</span><span id="milliseconds">00</span>
+        </div>
+        <div class="controls">
+            <button id="startBtn" class="btn start">Start</button>
+            <button id="stopBtn" class="btn stop" disabled>Stop</button>
+            <button id="resetBtn" class="btn reset">Reset</button>
+        </div>
+        <ul class="laps" id="lapsList"></ul>
+    </div>
+
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timerInterval;
+        let isRunning = false;
+        let lapCount = 1;
+
+        const minutesDisplay = document.getElementById('minutes');
+        const secondsDisplay = document.getElementById('seconds');
+        const millisecondsDisplay = document.getElementById('milliseconds');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const progressRing = document.querySelector('.progress-ring');
+        const lapsList = document.getElementById('lapsList');
+
+        // Hardcode the radius mathematically to prevent SVG parsing errors in some browsers
+        const radius = 140; 
+        const circumference = 2 * Math.PI * radius;
+
+        progressRing.style.strokeDasharray = `${circumference} ${circumference}`;
+        progressRing.style.strokeDashoffset = circumference;
+
+        function updateDisplay(time) {
+            // Using pure math for time calculation to avoid Timezone/Date object bugs
+            const totalSeconds = Math.floor(time / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            const milliseconds = Math.floor((time % 1000) / 10);
+
+            minutesDisplay.textContent = minutes.toString().padStart(2, '0');
+            secondsDisplay.textContent = seconds.toString().padStart(2, '0');
+            millisecondsDisplay.textContent = milliseconds.toString().padStart(2, '0');
+            
+            // Updates the SVG Ring smoothly based on seconds passing
+            const percentage = ((seconds * 1000 + (time % 1000)) / 60000);
+            const offset = circumference - percentage * circumference;
+            progressRing.style.strokeDashoffset = offset;
+        }
+
+        function startTimer() {
+            if (isRunning) {
+                recordLap();
+                return;
+            }
+            
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(() => {
+                elapsedTime = Date.now() - startTime;
+                updateDisplay(elapsedTime);
+            }, 10); 
+
+            isRunning = true;
+            startBtn.textContent = 'Lap';
+            startBtn.style.background = 'linear-gradient(135deg, #3b82f6, #2563eb)';
+            startBtn.style.boxShadow = '0 4px 15px rgba(59, 130, 246, 0.4)';
+            
+            stopBtn.disabled = false;
+        }
+
+        function stopTimer() {
+            if (!isRunning) return;
+            clearInterval(timerInterval);
+            isRunning = false;
+            startBtn.textContent = 'Start';
+            startBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            startBtn.style.boxShadow = '0 4px 15px rgba(16, 185, 129, 0.4)';
+            stopBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            elapsedTime = 0;
+            lapCount = 1;
+            updateDisplay(elapsedTime);
+            lapsList.innerHTML = '';
+            
+            startBtn.textContent = 'Start';
+            startBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            startBtn.style.boxShadow = '0 4px 15px rgba(16, 185, 129, 0.4)';
+            
+            stopBtn.disabled = true;
+            progressRing.style.strokeDashoffset = circumference;
+        }
+
+        function recordLap() {
+            const lapItem = document.createElement('li');
+            lapItem.innerHTML = `<span>Lap ${lapCount}</span><span>${minutesDisplay.textContent}:${secondsDisplay.textContent}:${millisecondsDisplay.textContent}</span>`;
+            lapsList.prepend(lapItem);
+            lapCount++;
+        }
+
+        startBtn.addEventListener('click', startTimer);
+        stopBtn.addEventListener('click', stopTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        // Run once immediately to set the initial '00:00:00' output
+        updateDisplay(0);
+    </script>
+</body>
+</html>

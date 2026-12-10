@@ -1,0 +1,54 @@
+<!-- promise 
+to handle asynehronous operations in JavaScript. A Promise represents a value that may be available now, or in the future, or never. It allows you to write asynchronous code in a more synchronous fashion, making it easier to read and maintain.
+
+creating the promise
+consuming the promise
+
+states of promise
+1. resolved/success 
+2. rejected/failure
+3. pending
+
+consuming the states(methods)
+1. .then()  |
+2. .catch() |depends on promise state
+3. .finally()
+
+promise => resolved/success => .then()
+promise => rejected/failure => .catch()
+
+finally will execute always if promise is resolved or rejected. it will execute after then or catch. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="showPromise()">Click Me</button>
+    <script>
+        function showPromise() {
+            let statusDate = true; // Change this to false to simulate failure
+            let promise = new Promise((resolve, reject) => {
+                let success = true; // Change this to false to simulate failure
+                if (statusDate) {
+                    resolve("Manager gave permission!");
+                } else {
+                    reject("Manager not gave permission!");
+                }
+            });
+
+            promise.then((success) => {
+                    console.log("Status: ", success);
+                }).catch((fail)=> {
+                    console.error("Status: ", fail);
+                })
+                // .finally(() => {
+                //     console.log("Promise handling completed.");
+                // });
+            }
+    </script>
+</body>
+</html>

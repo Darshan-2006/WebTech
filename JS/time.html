@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1><span>00</span><span>00</span><span>00</span></h1>
+    <script>
+        // setTimeout(() => {
+        //     console.log("This is the timeout function executing at once");
+        // }, 3000);
+
+        let count = 0;
+        let interval = setInterval(() => {
+            console.log(count);
+            count++;
+            if (count === 6) {
+                clearInterval(interval);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

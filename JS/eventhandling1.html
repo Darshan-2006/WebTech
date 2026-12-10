@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 onclick="changeContent()" ondblclick="changeContent2()" id="head-1" >QSPIDER | BTM</h1>
+    <script>
+        let headEle = document.querySelector("#head-1")
+
+        let changeContent = () =>{
+            //console.log(headEle)
+            headEle.textContent = "PYSPIDER | BTM"
+        }
+        let changeContent2 = function(){
+            headEle.textContent = "JSPIDER | BTM"
+        }
+    </script>
+    <hr>
+    <!--onmouseenter,onmouseleave-->
+    <video src="https://www.pexels.com/download/video/37999130/" width="1500px" muted onmouseenter="playvideo()" onmouseleave="pauseVideo()" id="videoEle"></video>
+    <script>
+        let video = document.querySelector("#videoEle")
+        function playvideo(){
+            video.play()
+        }
+
+        function pauseVideo(){
+            video.pause()
+        }
+    </script>
+</body>
+</html>

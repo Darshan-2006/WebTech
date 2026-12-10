@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+    
+</style>
+<body>
+    <!-- onblur,onfocus,onchange,oninput,onsubmit -->
+     <label for="">Enter Your Username: </label><input type="text" name="" id="username" onfocus="showPlaceholder()" onblur="removePlaceholder()"><br><br>
+     <label for="">Enter Your password: </label><input type="password" name="" id="password" onfocus="showPlaceholder2()" onblur="removePlaceholder2()"><br><br>
+
+     <script>
+        let userNameEle = document.querySelector("#username")
+        let showPlaceholder = ()=>{
+            userNameEle.setAttribute("placeholder","Username")
+        }
+        function removePlaceholder(){
+            userNameEle.removeAttribute("placeholder")
+        }
+     </script>
+
+     <script>
+        let PasswordEle = document.querySelector("#password")
+        let showPlaceholder2 = ()=>{
+            PasswordEle.setAttribute("placeholder","password")
+        }
+        function removePlaceholder2(){
+            PasswordEle.removeAttribute("placeholder")
+        }
+     </script>
+
+     <hr>
+
+     <strong>Select Your Field: </strong>
+     <select name="" id="allFields" onchange="showField()">
+        <option value="" hidden>------Choose Here------</option>
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+     </select>
+     <h1>Selected Field: <span id="resEle"></span></h1>
+     <script>
+        let showField = () => {
+            let changedFiled = document.getElementById("allFields")
+            console.log("Selected Field: ",changedFiled.value)
+            let result = document.getElementById("resEle")
+            result.textContent = changedFiled.value
+        }
+     </script>
+     <script>
+        function showField(){
+            let changedFiled = document.getElementById("allFields")
+            console.log("Selected Field: ",changedFiled.value)
+        }
+     </script>
+
+     <hr>
+     <input type="email" name="" id="mailId" oninput="showData()">
+        <script>
+            function showData(){
+                let emailEle = document.querySelector("#mailId")
+                console.log("Email Id: ",emailEle.value)
+            }
+        </script>
+        <hr>
+        <form action="" onsubmit="getuserData()">
+            <fieldset>
+                <legend>User Information</legend>
+                <label for="">Enter Your Name: </label><input type="text" name="" id="username2"><br><br>
+                <label for="">Enter Your Password: </label><input type="password" name="" id="password2"><br><br>
+            </fieldset>
+            <input type="submit" value="Submit">
+
+            <script>
+                function getuserData(){
+                    event.preventDefault()
+                    let userNameEle2 = document.querySelector("#username2")
+                    let passwordEle2 = document.querySelector("#password2")
+                    console.log(`Username: ${userNameEle2.value} Password: ${passwordEle2.value}`)
+                    // console.log("User Name: ",userNameEle2.value)
+                    // console.log("Password: ",passwordEle2.value)
+                }
+            </script>
+</body>
+</html>

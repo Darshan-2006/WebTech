@@ -1,0 +1,24 @@
+# Strict allowlist: only HTML, CSS, JS source files and essential repo metadata
+*
+!*/
+!*.html
+!*.css
+!*.js
+!.gitignore
+!README.md
+
+# Exclude generated build output, dependencies, virtual environments, and IDE metadata
+Darshan/dist/
+Darshan/dist/**
+node_modules/
+node_modules/**
+venv/
+venv/**
+.venv/
+.venv/**
+.vscode/
+.vscode/**
+**/.vscode/
+__pycache__/
+__pycache__/**
+**/__pycache__/

@@ -1,0 +1,237 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+    body{
+        background-color: black;
+        color: rgb(255, 0, 0);
+        font-family: "go3v2", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+    #divEle{
+        width: 400px;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.1);
+        text-align: center;
+        margin-top: 20px;
+    }
+    button{
+        width: 200px;
+        height: 50px;
+        margin-top: 20px;
+        background-color: #1e90ff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-family: "go3v2", sans-serif;
+    }
+    button:hover {
+        background-color: #000dff;
+        box-shadow: 0 0 10px rgba(0, 0, 255, 0.5);
+        height: 55px;
+        width: 210px;
+    }
+</style>
+<div id="divEle"></div>
+<body>
+    <button onclick="getData()">Fetch Weather Data</button>
+    <script>
+        function getData() {
+            let cities = prompt("Enter the city name to get weather data:");
+            let apiWeather= fetch(`https://goweather.xyz/v2/weather/ ${cities}`)
+            apiWeather.then((response) => {
+                return response.json();
+            }).then((data) => {
+                console.log(data);
+                console.log(data.temperature)
+                let result = document.querySelector("#divEle")
+                result.innerHTML = `
+                <h1>Weather Data Of ${cities}</h1>
+                <p>Temperature: ${data.temperature} <br> Wind: ${data.wind} <br> Description: ${data.description} </p>`;
+            })
+            //.catch((error) => {
+            //     console.error("Error fetching weather data:", error);
+            // });
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+    body{
+        background-color: black;
+        color: rgb(255, 0, 0);
+        font-family: "go3v2", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    #divEle{
+        width: 400px;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.1);
+        text-align: center;
+        margin-top: 20px;
+        position: relative;
+        overflow: hidden; /* Keeps rain streaks from pouring outside the card */
+        border: 1px dashed rgba(255, 0, 0, 0.4);
+    }
+    button{
+        width: 200px;
+        height: 50px;
+        margin-top: 20px;
+        background-color: #1e90ff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-family: "go3v2", sans-serif;
+        transition: all 0.2s ease;
+    }
+    button:hover {
+        background-color: #000dff;
+        box-shadow: 0 0 10px rgba(0, 0, 255, 0.5);
+        height: 55px;
+        width: 210px;
+    }
+
+    /* =============================================
+       🌧️ DYNAMIC RAIN STREAK EFFECT
+       ============================================= */
+    .rain-streak {
+        position: absolute;
+        top: -30px;
+        width: 2px;
+        height: 20px;
+        background: linear-gradient(transparent, rgb(255, 0, 0));
+        animation: dropFall 0.8s infinite linear;
+    }
+    @keyframes dropFall {
+        0% { transform: translateY(0); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(260px); opacity: 0; }
+    }
+
+    /* ☀️ SUN EFFECT */
+    .sun-glow {
+        width: 55px;
+        height: 55px;
+        background: radial-gradient(circle, #ff5500, #ff0000);
+        border-radius: 50%;
+        margin: 15px auto;
+        box-shadow: 0 0 25px #ff0000;
+        animation: pulseCore 2s infinite alternate ease-in-out;
+    }
+    @keyframes pulseCore {
+        0% { transform: scale(0.9); opacity: 0.7; }
+        100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 40px #ff5500; }
+    }
+
+    /* ☁️ CLOUD EFFECT */
+    .cloud-drift {
+        width: 110px;
+        height: 32px;
+        background: rgba(255, 0, 0, 0.15);
+        border: 1px solid rgb(255, 0, 0);
+        border-radius: 15px;
+        margin: 15px auto;
+        animation: swayCloud 3s infinite alternate ease-in-out;
+    }
+    @keyframes swayCloud {
+        0% { transform: translateX(-20px); }
+        100% { transform: translateX(20px); }
+    }
+</style>
+<body>
+    <button onclick="getData()">Fetch Weather Data</button>
+    <div id="divEle">
+        <p>System Ready. Click the button above to enter a city.</p>
+    </div>
+
+    <script>
+        function getData() {
+            let cities = prompt("Enter the city name to get weather data:");
+            if (!cities) return;
+
+            let result = document.querySelector("#divEle");
+            result.innerHTML = `<p>Scanning atmospheric grid layout...</p>`;
+
+            // Corrected endpoint hitting the right path schema
+            fetch(`https://goweather.xyz{encodeURIComponent(cities.trim())}`)
+            .then((response) => {
+                if (!response.ok) throw new Error("API Route failure");
+                return response.json();
+            })
+            .then((data) => {
+                console.log(data);
+                
+                let visualFX = "";
+                // Safely convert description to lowercase to parse patterns accurately
+                let desc = (data.description || "").toLowerCase();
+
+                // 🌧️ TRIGGER: Checking for rainy strings inside API payload description
+                if (desc.includes("rain") || desc.includes("shower") || desc.includes("drizzle") || desc.includes("patchy")) {
+                    // Inject 15 scattered rain elements inside the widget wrapper frame
+                    for (let i = 0; i < 15; i++) {
+                        visualFX += `<div class="rain-streak" style="left: ${Math.random() * 390}px; animation-delay: ${Math.random() * 0.8}s; animation-duration: ${0.4 + Math.random() * 0.4}s"></div>`;
+                    }
+                    visualFX += `<div class="cloud-drift"></div>`; // Clouds on top of rain
+                } 
+                // ☁️ TRIGGER: Clouds/Fog/Overcast conditions
+                else if (desc.includes("cloud") || desc.includes("overcast") || desc.includes("mist")) {
+                    visualFX = `<div class="cloud-drift"></div>`;
+                } 
+                // ☀️ TRIGGER: Default fallback state (Clear or Sunny skies)
+                else {
+                    visualFX = `<div class="sun-glow"></div>`;
+                }
+
+                // Render matching layout updates safely with higher z-index text positioning
+                result.innerHTML = `
+                ${visualFX}
+                <h1 style="position: relative; z-index: 5; margin: 10px 0;">Weather Data Of ${cities}</h1>
+                <p style="position: relative; z-index: 5; line-height: 1.6;">
+                    Temperature: ${data.temperature || 'N/A'} <br> 
+                    Wind: ${data.wind || 'N/A'} <br> 
+                    Description: ${data.description || 'Clear'} 
+                </p>`;
+            })
+            .catch((error) => {
+                console.error("Error fetching weather data:", error);
+                result.innerHTML = `<p style="color: #ffaa00;">Target not found. Please verify spelling or try another city name.</p>`;
+            });
+        }
+    </script>
+</body>
+</html>

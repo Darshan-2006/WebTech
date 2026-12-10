@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+        @font-face {
+            font-family: "go3v2";
+            src: url("go3v2.ttf");
+        }
+        div{
+            height: 400px;
+            width: 400px;
+            background-color: aquamarine;
+            margin: auto;
+            margin-top: 10%;
+            margin-bottom: 10%;
+        }
+        .outer{
+            /* box-shadow: 30px 30px 50px 0px black; */
+            box-shadow: 0px 0px 10px 20px black;
+        }
+        .multi{
+            box-shadow: 10px 10px 10px black, -10px -10px 10px gray, 30px 30px 10px grey, -30px -30px 10px black;
+        }
+        .inner{
+            box-shadow: 0px 0px 30px 20px black inset;
+            border-radius: 5%;
+        }
+
+        img{
+            margin: 0% 0% 10% 25%;
+            /* box-shadow: 5px 5px 10px black; */
+            filter: drop-shadow(15px 15px 10px black);
+        }
+        h1{
+            font-size: 18rem;
+            text-align: center;
+            /* font-family: "Pacifico", cursive; */
+            text-transform: uppercase;
+            /* color: aliceblue; */
+            color: black;
+            text-shadow: 5px 5px 5px black;
+            font-family: "go3v2";
+        }
+        span{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="outer"></div>
+    <div class="multi"></div>
+    <div class="inner"></div>
+    <!-- ShadowImage -->
+     <img src="transperent logo.png" alt="">
+     <h1><span>D</span>ARSHAN</h1>
+
+</body>
+</html>

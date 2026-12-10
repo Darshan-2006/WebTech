@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            height: fit-content;
+            width: 350px;
+            background-color: lightskyblue;
+            border-radius: 15px 50px 15px 50px;
+            border: 2px solid black;
+            margin: auto;
+            margin-top: 10%;
+
+        }
+        .container1{
+            height: 100px;
+            width: 100px;
+            background-color: transparent;
+            border-radius: 100% 100% 100% 100%;
+            border: 2px solid black;
+            margin: auto;
+            margin-top: 10%;
+            border-color: transparent red transparent blue ;
+            /* animation-name: border;
+            animation-duration: 3s;
+            animation-iteration-count: infinite; */
+            animation: border 3s infinite linear reverse;
+        }
+        .container2{
+            height: 75px;
+            width: 75px;
+            background-color: transparent;
+            border-radius: 100% 100% 100% 100%;
+            border: 2px solid black;
+            margin-top:10px;
+            border-color: green transparent red transparent ;
+            /* animation-name: border;
+            animation-duration: 2s;
+            animation-iteration-count: infinite; */
+            animation: border 2s infinite linear reverse;
+        }
+        @keyframes border {
+            to{
+                rotate: 360deg;
+            }
+        }
+        img{
+            height: fit-content;
+            width: 350px;
+            border-radius: 15px;
+        }
+        h2{
+            text-align: center;
+            font-size: 40px;
+            color: lightsalmon;
+        }
+        p{
+            text-align: justify;
+            font-size: 15px;
+            color: black;
+            margin: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- <div class="container">
+        <h2>Sunset</h2>
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcdn.pixabay.com%2Fphoto%2F2016%2F05%2F05%2F02%2F37%2Fsunset-1373171__480.jpg&f=1&nofb=1&ipt=98dae348e19d61ab202be12287995fe0f211a261f99f224c1b8cbf8220d53db5" alt="">
+        <p>Sunset is a beautiful scene in the evening. It is a time when the sun sets behind the horizon, and the sky turns dark. It is a time when we can see the beautiful colors of the sunset. It is a time when we can see the beautiful colors of the sunset. It is a time when we can see the beautiful colors of the sunset.</p>
+    </div> -->
+    <div class="container1">
+          <div class="container2" align="center"></div>
+    </div>
+</body>
+</html>

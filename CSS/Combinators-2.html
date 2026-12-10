@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    
+    .product{
+        /* display: inline-block; */
+        height: fit-content;
+        width: 300px;
+        display: flex;
+        border: 0.5px black solid;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    img{
+        width: 80%;
+    }
+    /* Child Selector  */
+    .product-one>img:hover{
+        border-radius: 20px;
+        box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.764);
+    }
+    /* Desendent Selector */
+    .product-one .sub-images{
+        height: 100px;
+        width: 300px;
+        display: flex;
+        align-items: center;
+    }
+    .sub-images>img{
+        width: 33%;
+    }
+    input[type="checkbox"]:checked+label{
+        color: green;
+    }
+</style>
+<body>
+    <div class="product product-one">
+        <h1>Nissan Skyline R34 GT-R</h1>
+        <img src="transperent logo.png" alt="">
+        <h2>About This Item</h2>
+        <ul>
+            <li>$150,000</li>
+            <li>highly tunable nature</li>
+            <li>advanced ATTESA all-wheel-drive system</li>
+        </ul>
+        <div class="sub-images">
+            <img src="Transperent img3.png" alt="">
+            <img src="Transperent img4.png" alt="">
+            <img src="Toyota supra.png" alt="">
+        </div>
+        <div class="add-cart">
+            <input type="checkbox" name="" id=""><label for="" id="Add">Book A Test-Ride</label>
+        </div>
+        <script>
+            document.querySelector("input").onclick = function(){
+                document.getElementById("Add").textContent="Booked"
+            }
+        </script>
+    </div>
+    <div class="product product-two">
+        <h1>The Mitsubishi Lancer Evolution</h1>
+        <img src="transperent2.png" alt="">
+        <h2>About This Item</h2>
+        <ul>
+            <li>$15,643</li>
+            <li>high-performance sports sedan</li>
+            <li>turbocharged engine</li>
+        </ul>
+    </div>
+</body>
+</html>

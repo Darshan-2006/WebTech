@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W Shape Animation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+    }
+
+    .box {
+      position: absolute;
+      height: 100px;
+      width: 100px;
+      background-color: aqua;
+      border-radius: 10px;
+      animation: wShape 5s ease-in-out infinite;
+    }
+
+    @keyframes wShape {
+      0% {
+        top: 0;
+        left: 0;
+      }
+      25% {
+        top: 80vh; /* go down to bottom */
+        left: 25vw; /* quarter of the screen */
+      }
+      50% {
+        top: 0;
+        left: 50vw; /* middle top */
+      }
+      75% {
+        top: 80vh; /* bottom again */
+        left: 75vw; /* three-quarter of the screen */
+      }
+      100% {
+        top: 0;
+        left: 100vw; /* top right corner */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="box"></div>
+</body>
+</html>

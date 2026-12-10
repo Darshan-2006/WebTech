@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+    p {
+        color: red;
+        font-family: "go3v2", sans-serif;
+        font-size: 1.2rem;
+        height: 400px;
+        width: 600px;
+        padding: 40px;
+        text-align: justify;
+        overflow: scroll;
+    }
+    h1, span{
+        font-size: 4rem;
+        font-family: "go3v2", sans-serif;
+        background: linear-gradient(to right, red, black);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+<body>
+    <h1>DARSHAN</h1>
+    <p id="paraEle">Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit sit iure veritatis nisi reiciendis iusto totam dolore, sint neque et. Tenetur doloribus in quisquam dolor amet ad, tempore sed enim suscipit quod eligendi qui obcaecati aliquid animi reiciendis consectetur labore. Explicabo voluptates quidem nulla sunt, aliquam dicta. Accusamus tempore, consequatur maiores nesciunt deserunt minima animi suscipit ab exercitationem repudiandae nam ducimus libero. Vero corrupti cum deserunt earum non facilis officia similique id, est, alias reiciendis amet aspernatur eaque? Iusto accusamus odio impedit libero? Deleniti sit corrupti iure facilis aliquid, nostrum nihil mollitia dignissimos! Officia, autem porro dicta excepturi recusandae dolor aliquam perspiciatis in beatae nihil, voluptatibus consequuntur officiis tempora error! Consectetur, hic incidunt animi commodi placeat eos! Inventore sed quisquam reiciendis ducimus debitis ratione exercitationem nesciunt alias obcaecati natus officiis animi harum consequatur ex fugiat, aspernatur commodi praesentium eaque dolores in dolore, similique saepe mollitia rem! Blanditiis, maiores dolore commodi reprehenderit in, minus unde tempora voluptate porro tenetur illum quia impedit facere recusandae aliquam libero. Exercitationem totam inventore a fugit beatae debitis, odio iure laudantium fugiat qui ratione placeat cumque reiciendis magnam pariatur blanditiis nulla impedit officia magni dignissimos sit. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos quam adipisci inventore enim dolore, saepe reiciendis similique ipsam rerum animi aperiam vero esse, iure a beatae laboriosam corporis tempore sint cum asperiores voluptatibus eaque blanditiis suscipit illum. Ipsa beatae alias culpa minus ratione aut. A delectus est quam soluta necessitatibus vitae obcaecati. Sapiente, delectus sequi. Commodi illum est perferendis delectus vitae dolor iusto facere non, labore beatae dignissimos nostrum voluptate, qui iste praesentium distinctio, impedit provident! Repellat, repudiandae quaerat! Id, magni tempora, quaerat eveniet, distinctio maiores hic nihil quos quidem accusamus sint eum? Ex consequatur explicabo sed! Reprehenderit, perferendis consequatur.</p>
+
+    <script>
+        let paraElement = document.getElementById("paraEle")
+        let count = 0
+        paraElement.onscroll = ()=>{
+            count++
+            // console.log(`Paragraph scrolled ${count} times`)
+            console.log(count++)
+        }
+    </script>
+
+    <hr color="black" size="5px">
+
+    <h1>Resolution Of The Window: <span id="resolution"></span></h1>
+    <script>
+        document.body.onresize = ()=>{
+            let height = window.outerHeight
+            let width = window.outerWidth
+            document.getElementById("resolution").textContent = `${width} x ${height}`
+        }
+    </script>
+</body>
+</html>

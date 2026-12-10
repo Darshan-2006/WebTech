@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box{
+        height: 250px;
+        width: 250px;
+        background-color: red;
+        border: blue 2px solid;
+    }
+    .box:hover{
+        height: 500px;
+        width: 500px;
+        background-color: blue;
+        border: 4px red solid;
+
+        /* transition-property: all;
+        transition-duration: 3000ms;
+        transition-timing-function: linear;
+        transition-delay: 2s; */
+
+        transition: all 2000ms ease;
+    }
+</style>
+<body>
+    <div class="box"></div>
+</body>
+</html>

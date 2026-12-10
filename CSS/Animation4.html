@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+    }
+    .box{
+        height: 150px;
+        width: 150px;
+        background-color: aqua;
+        position: absolute;
+        animation: move 5s linear forwards;
+    }
+    @keyframes move {
+        0%{
+            top: 0;
+            left: 0;
+        }
+        25%{
+            top: 0;
+            left: 1130px;
+        }
+        50%{
+            top: 432px;
+            left: 1130px;
+        }
+        75%{
+            top: 432px;
+            left: 0;
+        }
+        100%{
+            top: 0;
+            left: 0;
+        }
+        
+    }
+</style>
+<body>
+    <div class="box"></div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gang of Three Font Test</title>
+    <style>
+        /* 1. Register the font and specify its format */
+        @font-face {
+            font-family: "go3v2";
+            src: url("go3v2.ttf") format("truetype");
+        }
+
+        /* 2. Assign the registered font family to target your HTML elements */
+        body {
+            font-family: "go3v2", sans-serif;
+            font-size: 24px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: "go3v2", serif;
+            color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Gang of Three Font Heading</h1>
+    <p>This paragraph text is now styled using the go3v2 custom font asset.</p>
+
+</body>
+</html>

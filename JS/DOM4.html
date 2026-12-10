@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @font-face {
+        font-family: "go3v2";
+        src: url("go3v2.ttf");
+    }
+</style>
+<body>
+    <!-- getElementsByClassName() -->
+     <form action="">
+        <fieldset>
+            <input type="text" name="" id="" placeholder="Username" class="inpEle"><br><br>
+            <input type="password" name="" id="" placeholder="Password" class="inpEle"><br><br>
+            <input type="number" name="" id="" placeholder="Contact Number" class="inpEle"><br><br>
+            <button type="submit" onclick="getdata(event)">Submit</button>
+        </fieldset>
+     </form>
+     <script>
+        function getdata(event){
+            event.preventDefault()
+            let data = document.getElementsByClassName("inpEle")
+            for (let i = 0; i < data.length; i++) {
+                console.log(data[i].value)
+            }
+        }
+     </script>
+     <br><br>
+     <!-- getElementsByName() -->
+      <strong>Selected Skills</strong>
+      <input type="checkbox" name="skills" id="" value="Python"><label for="">Python</label>
+      <input type="checkbox" name="skills" id="" value="Sql"><label for="">Sql</label>
+      <input type="checkbox" name="skills" id="" value="Web-Tech"><label for="">Web-Tech</label>
+      <input type="checkbox" name="skills" id="" value="Django"><label for="">Django</label>
+      <input type="checkbox" name="skills" id="" value="React"><label for="">React</label>
+      <br>
+      <button onclick="showSkill()">Show</button>
+
+      <h1>Selected skills: <span id="resEle"></span></h1>
+      <script>
+        let showSkill = () => {
+            let skills = document.getElementsByName("skills")
+            let selectedSkills = []
+            for (let i = 0; i < skills.length; i++) {
+                if (skills[i].checked) {
+                    console.log(skills[i].value)
+                    selectedSkills.push(skills[i].value)
+                    console.log(selectedSkills)
+                    console.log(selectedSkills.join(","))
+                    // document.querySelector("span").innerHTML = selectedSkills.join(", ")
+
+                    let result = document.getElementById("resEle")
+                    result.textContent = selectedSkills.join(",")
+                }
+            }
+        }
+      </script>
+</body>
+</html>

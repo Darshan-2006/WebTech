@@ -1,0 +1,122 @@
+<!-- create a stop watch in javascript 
+showing hours minitues seconds
+whenever we click on start button it should start counting and when we click on stop button it should stop counting and when we click on reset button it should reset the time to 00:00:00
+this is the code for a simple stopwatch in JavaScript that shows hours, minutes, and seconds. It includes Start, Stop, and Reset buttons to control the stopwatch.
+should be displayed in webpage 
+with proper styling and layout. Below is the complete code for the stopwatch: -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            font-family: Arial, sans-serif;
+        }
+
+        .stopwatch-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            padding: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #display {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: #fff;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ff7e5f;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="stopwatch-container">
+        <h1 id="display">00:00:00</h1>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+    </div>
+    <script>
+        let hours = 0;
+        let minutes = 0;
+        let seconds = 0;
+        let timer;
+
+        const display = document.getElementById('display');
+        const startButton = document.getElementById('start');
+        const stopButton = document.getElementById('stop');
+        const resetButton = document.getElementById('reset');
+
+        function updateDisplay() {
+            display.textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }   
+        if (startButton) {
+            startButton.addEventListener('click', () => {
+                if (!timer) {
+                    timer = setInterval(() => {
+                        seconds++;
+                        if (seconds === 60) {
+                            seconds = 0;
+                            minutes++;
+                        }
+                        if (minutes === 60) {
+                            minutes = 0;
+                            hours++;
+                        }
+                        updateDisplay();
+                    }, 1000);
+                }
+            });
+        }
+
+        if (stopButton) {
+            stopButton.addEventListener('click', () => {
+                clearInterval(timer);
+                timer = null;
+            });
+        }
+
+        if (resetButton) {
+            resetButton.addEventListener('click', () => {
+                clearInterval(timer);
+                timer = null;
+                hours = 0;
+                minutes = 0;
+                seconds = 0;
+                updateDisplay();
+            });
+        }
+
+        
+    </script>
+</body>
+</html> -->

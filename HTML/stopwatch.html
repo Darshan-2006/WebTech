@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Stopwatch</title>
+    <link rel="stylesheet" href="../CSS/stopwatch.css">
+</head>
+<body>
+    <div class="stopwatch-container">
+        <svg class="ring" width="300" height="300">
+            <circle class="background-ring" cx="150" cy="150" r="140"></circle>
+            <circle class="progress-ring" cx="150" cy="150" r="140"></circle>
+        </svg>
+        <div class="time-display">
+            <span id="minutes">00</span><span class="colon">:</span><span id="seconds">00</span><span class="colon">:</span><span id="milliseconds">00</span>
+        </div>
+        <div class="controls">
+            <button id="startBtn" class="btn start">Start</button>
+            <button id="stopBtn" class="btn stop" disabled>Stop</button>
+            <button id="resetBtn" class="btn reset">Reset</button>
+        </div>
+        <ul class="laps" id="lapsList"></ul>
+    </div>
+    <script src="../JS/stopwatch.js"></script>
+</body>
+</html>
